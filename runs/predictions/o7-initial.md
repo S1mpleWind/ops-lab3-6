@@ -1,0 +1,2 @@
+# O7 prediction before calibration
+Real IssueScope classification endpoint, single worker, pinnedCPU1,MemoryMax512M,external integrations disabled. First calibrate CPU cost at100% with60rps; then setR to about0.4core demand. At50% average demand can remain below quota while request bursts cause cgroup throttling and larger p99. One Python worker may serialize computation; do not assume the exact Go outcome transfers. Monitor CPU-period counts and actual client results. Soft service health is /api/health, not a readiness guarantee for all dependencies.

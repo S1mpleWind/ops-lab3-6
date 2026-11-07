@@ -1,0 +1,5 @@
+Nov 07 21:36:57 master-server1 systemd[1]: Started /home/sbse/lab3/supplements/issuescope/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 18090 --workers 1 --no-access-log.
+Nov 07 21:36:58 master-server1 python[1930926]: INFO:     Started server process [1930926]
+Nov 07 21:36:58 master-server1 python[1930926]: INFO:     Waiting for application startup.
+Nov 07 21:36:58 master-server1 python[1930926]: INFO:     Application startup complete.
+Nov 07 21:36:58 master-server1 python[1930926]: INFO:     Uvicorn running on http://127.0.0.1:18090 (Press CTRL+C to quit)

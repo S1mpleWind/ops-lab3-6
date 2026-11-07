@@ -1,0 +1,373 @@
+{
+  "o3-write-fixed2-512": {
+    "peak": {
+      "step": "3",
+      "target_rps": "1710",
+      "start_unix": "1793967057",
+      "end_unix": "1793967357",
+      "start_local": "20:10:57",
+      "sent": "513056",
+      "ok": "6141",
+      "http_err": "311660",
+      "timeout": "195255",
+      "net_err": "0",
+      "dropped": "0",
+      "ok_rps": "20.5",
+      "error_rate": "0.9880",
+      "mean_ms": "956.79",
+      "p50_ms": "919.56",
+      "p90_ms": "1768.70",
+      "p99_ms": "1983.16",
+      "max_ms": "2001.40",
+      "slo_good": "0.0013",
+      "lag_p99_ms": "8.52",
+      "gen_cpu_pct": "14",
+      "codes": "502:31735 503:279925",
+      "warn": "发送滞后 p99 = 8.5 ms，压测机没能按计划发出请求"
+    },
+    "gap_seconds": 391,
+    "deaths": [
+      {
+        "seconds": 191.9,
+        "instance": "127.0.0.1:8102",
+        "detail": "结果 oom-kill，退出状态 9"
+      },
+      {
+        "seconds": 192.9,
+        "instance": "127.0.0.1:8101",
+        "detail": "结果 oom-kill，退出状态 9"
+      },
+      {
+        "seconds": 318.9,
+        "instance": "127.0.0.1:8102",
+        "detail": "结果 oom-kill，退出状态 9"
+      },
+      {
+        "seconds": 321.9,
+        "instance": "127.0.0.1:8101",
+        "detail": "结果 oom-kill，退出状态 9"
+      },
+      {
+        "seconds": 443.9,
+        "instance": "127.0.0.1:8102",
+        "detail": "结果 oom-kill，退出状态 9"
+      },
+      {
+        "seconds": 448.9,
+        "instance": "127.0.0.1:8101",
+        "detail": "结果 oom-kill，退出状态 9"
+      }
+    ],
+    "iostat_window": {
+      "start": 1793967062.0,
+      "end": 1793967357.0,
+      "samples": 295,
+      "metrics": {
+        "w/s": {
+          "mean": 917.615,
+          "max": 2337.0
+        },
+        "f/s": {
+          "mean": 570.715,
+          "max": 1472.0
+        },
+        "f_await": {
+          "mean": 0.087,
+          "max": 1.0
+        },
+        "w_await": {
+          "mean": 0.468,
+          "max": 1.67
+        },
+        "aqu-sz": {
+          "mean": 0.652,
+          "max": 1.69
+        },
+        "%util": {
+          "mean": 43.685,
+          "max": 100.4
+        }
+      }
+    },
+    "source_files": [
+      "runs/o3-write-fixed2-512/steps.csv",
+      "runs/o3-write-fixed2-512/timeline.csv",
+      "runs/o3-write-fixed2-512/summary.md",
+      "runs/o3-write-fixed2-512/instances.csv"
+    ],
+    "disk_source": "review/o3-iostat.log"
+  },
+  "o3-write-cpu-512": {
+    "peak": {
+      "step": "3",
+      "target_rps": "1710",
+      "start_unix": "1793967773",
+      "end_unix": "1793968073",
+      "start_local": "20:22:53",
+      "sent": "513056",
+      "ok": "7674",
+      "http_err": "324040",
+      "timeout": "181342",
+      "net_err": "0",
+      "dropped": "0",
+      "ok_rps": "25.6",
+      "error_rate": "0.9850",
+      "mean_ms": "951.18",
+      "p50_ms": "920.83",
+      "p90_ms": "1766.12",
+      "p99_ms": "1981.64",
+      "max_ms": "2000.81",
+      "slo_good": "0.0016",
+      "lag_p99_ms": "9.02",
+      "gen_cpu_pct": "14",
+      "codes": "502:17850 503:306190",
+      "warn": "发送滞后 p99 = 9.0 ms，压测机没能按计划发出请求"
+    },
+    "gap_seconds": 434,
+    "deaths": [
+      {
+        "seconds": 191.9,
+        "instance": "127.0.0.1:8101",
+        "detail": "结果 oom-kill，退出状态 9"
+      },
+      {
+        "seconds": 191.9,
+        "instance": "127.0.0.1:8102",
+        "detail": "结果 oom-kill，退出状态 9"
+      },
+      {
+        "seconds": 332.9,
+        "instance": "127.0.0.1:8101",
+        "detail": "结果 oom-kill，退出状态 9"
+      },
+      {
+        "seconds": 333.9,
+        "instance": "127.0.0.1:8102",
+        "detail": "结果 oom-kill，退出状态 9"
+      },
+      {
+        "seconds": 480.9,
+        "instance": "127.0.0.1:8102",
+        "detail": "结果 oom-kill，退出状态 9"
+      },
+      {
+        "seconds": 482.9,
+        "instance": "127.0.0.1:8101",
+        "detail": "结果 oom-kill，退出状态 9"
+      }
+    ],
+    "iostat_window": {
+      "start": 1793967778.0,
+      "end": 1793968073.0,
+      "samples": 295,
+      "metrics": {
+        "w/s": {
+          "mean": 834.485,
+          "max": 2359.0
+        },
+        "f/s": {
+          "mean": 500.878,
+          "max": 1465.0
+        },
+        "f_await": {
+          "mean": 0.078,
+          "max": 0.5
+        },
+        "w_await": {
+          "mean": 0.42,
+          "max": 3.0
+        },
+        "aqu-sz": {
+          "mean": 0.585,
+          "max": 1.62
+        },
+        "%util": {
+          "mean": 38.949,
+          "max": 100.4
+        }
+      }
+    },
+    "source_files": [
+      "runs/o3-write-cpu-512/steps.csv",
+      "runs/o3-write-cpu-512/timeline.csv",
+      "runs/o3-write-cpu-512/summary.md",
+      "runs/o3-write-cpu-512/instances.csv"
+    ],
+    "disk_source": "review/o3-iostat.log"
+  },
+  "o3-write-qps-512": {
+    "peak": {
+      "step": "3",
+      "target_rps": "1710",
+      "start_unix": "1793968489",
+      "end_unix": "1793968789",
+      "start_local": "20:34:49",
+      "sent": "513056",
+      "ok": "13199",
+      "http_err": "232957",
+      "timeout": "266900",
+      "net_err": "0",
+      "dropped": "0",
+      "ok_rps": "44.0",
+      "error_rate": "0.9743",
+      "mean_ms": "963.81",
+      "p50_ms": "952.92",
+      "p90_ms": "1751.18",
+      "p99_ms": "1978.07",
+      "max_ms": "2000.60",
+      "slo_good": "0.0028",
+      "lag_p99_ms": "10.76",
+      "gen_cpu_pct": "16",
+      "codes": "502:36426 503:196531",
+      "warn": "发送滞后 p99 = 10.8 ms，压测机没能按计划发出请求"
+    },
+    "gap_seconds": 373,
+    "deaths": [
+      {
+        "seconds": 191.9,
+        "instance": "127.0.0.1:8101",
+        "detail": "结果 oom-kill，退出状态 9"
+      },
+      {
+        "seconds": 191.9,
+        "instance": "127.0.0.1:8102",
+        "detail": "结果 oom-kill，退出状态 9"
+      },
+      {
+        "seconds": 291.9,
+        "instance": "127.0.0.1:8104",
+        "detail": "结果 oom-kill，退出状态 9"
+      },
+      {
+        "seconds": 293.9,
+        "instance": "127.0.0.1:8103",
+        "detail": "结果 oom-kill，退出状态 9"
+      },
+      {
+        "seconds": 414.9,
+        "instance": "127.0.0.1:8102",
+        "detail": "结果 oom-kill，退出状态 9"
+      },
+      {
+        "seconds": 415.9,
+        "instance": "127.0.0.1:8101",
+        "detail": "结果 oom-kill，退出状态 9"
+      },
+      {
+        "seconds": 431.9,
+        "instance": "127.0.0.1:8104",
+        "detail": "结果 oom-kill，退出状态 9"
+      },
+      {
+        "seconds": 472.9,
+        "instance": "127.0.0.1:8103",
+        "detail": "结果 oom-kill，退出状态 9"
+      }
+    ],
+    "iostat_window": {
+      "start": 1793968494.0,
+      "end": 1793968789.0,
+      "samples": 295,
+      "metrics": {
+        "w/s": {
+          "mean": 1330.566,
+          "max": 2813.0
+        },
+        "f/s": {
+          "mean": 761.923,
+          "max": 1500.0
+        },
+        "f_await": {
+          "mean": 0.097,
+          "max": 0.5
+        },
+        "w_await": {
+          "mean": 0.508,
+          "max": 1.03
+        },
+        "aqu-sz": {
+          "mean": 0.901,
+          "max": 1.77
+        },
+        "%util": {
+          "mean": 59.572,
+          "max": 100.4
+        }
+      }
+    },
+    "source_files": [
+      "runs/o3-write-qps-512/steps.csv",
+      "runs/o3-write-qps-512/timeline.csv",
+      "runs/o3-write-qps-512/summary.md",
+      "runs/o3-write-qps-512/instances.csv"
+    ],
+    "disk_source": "review/o3-iostat.log"
+  },
+  "o3-write-four-512": {
+    "peak": {
+      "step": "1",
+      "target_rps": "1710",
+      "start_unix": "1793969055",
+      "end_unix": "1793969085",
+      "start_local": "20:44:15",
+      "sent": "51540",
+      "ok": "51540",
+      "http_err": "0",
+      "timeout": "0",
+      "net_err": "0",
+      "dropped": "0",
+      "ok_rps": "1718.0",
+      "error_rate": "0.0000",
+      "mean_ms": "11.56",
+      "p50_ms": "8.87",
+      "p90_ms": "24.14",
+      "p99_ms": "39.20",
+      "max_ms": "69.03",
+      "slo_good": "1.0000",
+      "lag_p99_ms": "1.45",
+      "gen_cpu_pct": "13",
+      "codes": "",
+      "warn": ""
+    },
+    "gap_seconds": 0,
+    "deaths": [],
+    "iostat_window": {
+      "start": 1793969060.0,
+      "end": 1793969085.0,
+      "samples": 25,
+      "metrics": {
+        "w/s": {
+          "mean": 3212.64,
+          "max": 3319.0
+        },
+        "f/s": {
+          "mean": 1493.8,
+          "max": 1601.0
+        },
+        "f_await": {
+          "mean": 0.121,
+          "max": 0.13
+        },
+        "w_await": {
+          "mean": 0.552,
+          "max": 0.57
+        },
+        "aqu-sz": {
+          "mean": 1.954,
+          "max": 2.01
+        },
+        "%util": {
+          "mean": 100.0,
+          "max": 100.0
+        }
+      }
+    },
+    "source_files": [
+      "runs/o3-write-four-512/steps.csv",
+      "runs/o3-write-four-512/timeline.csv",
+      "runs/o3-write-four-512/summary.md",
+      "runs/o3-write-four-512/instances.csv"
+    ],
+    "disk_source": "review/o3-iostat.log"
+  }
+}

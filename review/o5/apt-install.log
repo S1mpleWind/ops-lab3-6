@@ -1,0 +1,45 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  eatmydata libeatmydata1 libfwupd2 libfwupdplugin5 libgcab-1.0-0 libgusb2
+  libsmbios-c2 python-babel-localedata python3-babel python3-certifi
+  python3-jinja2 python3-json-pointer python3-jsonpatch python3-jsonschema
+  python3-markupsafe python3-pyrsistent python3-requests python3-tz
+  python3-urllib3
+Use 'sudo apt autoremove' to remove them.
+The following additional packages will be installed:
+  liblua5.3-0
+Suggested packages:
+  vim-haproxy haproxy-doc
+The following NEW packages will be installed:
+  haproxy liblua5.3-0
+0 upgraded, 2 newly installed, 0 to remove and 148 not upgraded.
+Need to get 1,795 kB of archives.
+After this operation, 4,229 kB of additional disk space will be used.
+Get:1 http://repo.huaweicloud.com/ubuntu jammy/main amd64 liblua5.3-0 amd64 5.3.6-1build1 [140 kB]
+Get:2 http://repo.huaweicloud.com/ubuntu jammy-updates/main amd64 haproxy amd64 2.4.30-0ubuntu0.22.04.4 [1,655 kB]
+Fetched 1,795 kB in 0s (4,393 kB/s)
+Selecting previously unselected package liblua5.3-0:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 83959 files and directories currently installed.)
+Preparing to unpack .../liblua5.3-0_5.3.6-1build1_amd64.deb ...
+Unpacking liblua5.3-0:amd64 (5.3.6-1build1) ...
+Selecting previously unselected package haproxy.
+Preparing to unpack .../haproxy_2.4.30-0ubuntu0.22.04.4_amd64.deb ...
+Unpacking haproxy (2.4.30-0ubuntu0.22.04.4) ...
+Setting up liblua5.3-0:amd64 (5.3.6-1build1) ...
+Setting up haproxy (2.4.30-0ubuntu0.22.04.4) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/haproxy.service → /lib/systemd/system/haproxy.service.
+Processing triggers for libc-bin (2.35-0ubuntu3.14) ...
+Processing triggers for rsyslog (8.2112.0-2ubuntu2.4) ...
+Processing triggers for man-db (2.10.2-1) ...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.

@@ -1,0 +1,4 @@
+[WARNING]  (1922135) : Server lab3_instances/inst8102 is DOWN, reason: Layer4 connection problem, info: "Connection refused", check duration: 0ms. 2 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (1922135) : Server lab3_instances/inst8102 is UP, reason: Layer7 check passed, code: 200, check duration: 0ms. 3 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (1922135) : Server lab3_instances/inst8103 is DOWN, reason: Layer7 timeout, check duration: 499ms. 2 active and 0 backup servers left. 166 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (1922135) : Server lab3_instances/inst8103 is UP, reason: Layer7 check passed, code: 200, check duration: 0ms. 3 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.

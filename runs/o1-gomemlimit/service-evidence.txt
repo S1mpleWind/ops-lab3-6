@@ -1,0 +1,43 @@
+Result=oom-kill
+ExecMainStatus=9
+ActiveState=failed
+Nov 06 17:30:41 master-server1 enrolld[1557488]: 2026/11/06 17:30:41 enrolld v1 监听 127.0.0.1:8081；GOMAXPROCS=2；cgroup /sys/fs/cgroup/system.slice/lab3-a.service；预热 0s；读：work=2000000、pool=32、db-ms=2；写：sync=each
+Nov 06 17:33:34 master-server1 systemd[1]: Stopping /home/sbse/lab3/bin/enrolld -addr 127.0.0.1:8081 -data /home/sbse/lab3/data/a -work 2000000...
+Nov 06 17:33:34 master-server1 enrolld[1557488]: 2026/11/06 17:33:34 收到停止信号：/readyz 改为 503，2s 后停止接收新请求
+Nov 06 17:33:36 master-server1 enrolld[1557488]: 2026/11/06 17:33:36 已停止
+Nov 06 17:33:36 master-server1 systemd[1]: lab3-a.service: Deactivated successfully.
+Nov 06 17:33:36 master-server1 systemd[1]: Stopped /home/sbse/lab3/bin/enrolld -addr 127.0.0.1:8081 -data /home/sbse/lab3/data/a -work 2000000.
+Nov 06 17:33:36 master-server1 systemd[1]: lab3-a.service: Consumed 54.846s CPU time.
+Nov 06 17:33:38 master-server1 systemd[1]: Started /home/sbse/lab3/bin/enrolld -addr 127.0.0.1:8081 -data /home/sbse/lab3/data/a -work 2000000.
+Nov 06 17:33:38 master-server1 enrolld[1558563]: 2026/11/06 17:33:38 enrolld v1 监听 127.0.0.1:8081；GOMAXPROCS=1；cgroup /sys/fs/cgroup/system.slice/lab3-a.service；预热 0s；读：work=2000000、pool=32、db-ms=2；写：sync=each
+Nov 06 17:34:27 master-server1 systemd[1]: Stopping /home/sbse/lab3/bin/enrolld -addr 127.0.0.1:8081 -data /home/sbse/lab3/data/a -work 2000000...
+Nov 06 17:34:27 master-server1 enrolld[1558563]: 2026/11/06 17:34:27 收到停止信号：/readyz 改为 503，2s 后停止接收新请求
+Nov 06 17:34:29 master-server1 enrolld[1558563]: 2026/11/06 17:34:29 已停止
+Nov 06 17:34:29 master-server1 systemd[1]: lab3-a.service: Deactivated successfully.
+Nov 06 17:34:29 master-server1 systemd[1]: Stopped /home/sbse/lab3/bin/enrolld -addr 127.0.0.1:8081 -data /home/sbse/lab3/data/a -work 2000000.
+Nov 06 17:34:29 master-server1 systemd[1]: lab3-a.service: Consumed 15.344s CPU time.
+Nov 06 17:34:31 master-server1 systemd[1]: Started /home/sbse/lab3/bin/enrolld -addr 127.0.0.1:8081 -data /home/sbse/lab3/data/a.
+Nov 06 17:34:31 master-server1 enrolld[1558949]: 2026/11/06 17:34:31 enrolld v1 监听 127.0.0.1:8081；GOMAXPROCS=2；cgroup /sys/fs/cgroup/system.slice/lab3-a.service；预热 0s；读：work=200000、pool=32、db-ms=2；写：sync=each
+Nov 06 17:35:01 master-server1 systemd[1]: lab3-a.service: A process of this unit has been killed by the OOM killer.
+Nov 06 17:35:01 master-server1 systemd[1]: lab3-a.service: Main process exited, code=killed, status=9/KILL
+Nov 06 17:35:01 master-server1 systemd[1]: lab3-a.service: Failed with result 'oom-kill'.
+Nov 06 17:35:22 master-server1 systemd[1]: Started /home/sbse/lab3/bin/enrolld -addr 127.0.0.1:8081 -data /home/sbse/lab3/data/a.
+Nov 06 17:35:22 master-server1 enrolld[1559347]: 2026/11/06 17:35:22 enrolld v1 监听 127.0.0.1:8081；GOMAXPROCS=2；cgroup /sys/fs/cgroup/system.slice/lab3-a.service；预热 0s；读：work=200000、pool=32、db-ms=2；写：sync=each
+Nov 06 17:36:11 master-server1 systemd[1]: lab3-a.service: A process of this unit has been killed by the OOM killer.
+Nov 06 17:36:11 master-server1 systemd[1]: lab3-a.service: Main process exited, code=killed, status=9/KILL
+Nov 06 17:36:11 master-server1 systemd[1]: lab3-a.service: Failed with result 'oom-kill'.
+Nov 06 17:36:11 master-server1 systemd[1]: lab3-a.service: Consumed 1.218s CPU time.
+Nov 06 17:36:33 master-server1 systemd[1]: Started /home/sbse/lab3/bin/enrolld -addr 127.0.0.1:8081 -data /home/sbse/lab3/data/a -report-max 8.
+Nov 06 17:36:33 master-server1 enrolld[1559783]: 2026/11/06 17:36:33 enrolld v1 监听 127.0.0.1:8081；GOMAXPROCS=2；cgroup /sys/fs/cgroup/system.slice/lab3-a.service；预热 0s；读：work=200000、pool=32、db-ms=2；写：sync=each
+Nov 06 17:37:43 master-server1 systemd[1]: Stopping /home/sbse/lab3/bin/enrolld -addr 127.0.0.1:8081 -data /home/sbse/lab3/data/a -report-max 8...
+Nov 06 17:37:43 master-server1 enrolld[1559783]: 2026/11/06 17:37:43 收到停止信号：/readyz 改为 503，2s 后停止接收新请求
+Nov 06 17:37:45 master-server1 enrolld[1559783]: 2026/11/06 17:37:45 已停止
+Nov 06 17:37:45 master-server1 systemd[1]: lab3-a.service: Deactivated successfully.
+Nov 06 17:37:45 master-server1 systemd[1]: Stopped /home/sbse/lab3/bin/enrolld -addr 127.0.0.1:8081 -data /home/sbse/lab3/data/a -report-max 8.
+Nov 06 17:37:45 master-server1 systemd[1]: lab3-a.service: Consumed 1.229s CPU time.
+Nov 06 19:42:39 master-server1 systemd[1]: Started /home/sbse/lab3/bin/enrolld -addr 127.0.0.1:8081 -data /home/sbse/lab3/data/o1.
+Nov 06 19:42:39 master-server1 enrolld[1613452]: 2026/11/06 19:42:39 enrolld v1 监听 127.0.0.1:8081；GOMAXPROCS=2；cgroup /sys/fs/cgroup/system.slice/lab3-a.service；预热 0s；读：work=200000、pool=32、db-ms=2；写：sync=each
+Nov 06 19:43:28 master-server1 systemd[1]: lab3-a.service: A process of this unit has been killed by the OOM killer.
+Nov 06 19:43:28 master-server1 systemd[1]: lab3-a.service: Main process exited, code=killed, status=9/KILL
+Nov 06 19:43:28 master-server1 systemd[1]: lab3-a.service: Failed with result 'oom-kill'.
+Nov 06 19:43:28 master-server1 systemd[1]: lab3-a.service: Consumed 1.032s CPU time.

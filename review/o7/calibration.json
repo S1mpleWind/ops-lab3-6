@@ -1,0 +1,8 @@
+{
+  "cpu_ms_per_req": 2.6371462621885153,
+  "R": 152,
+  "requests": 1846,
+  "cpu_before": 972467.0,
+  "cpu_after": 5840639.0,
+  "scope": "includes small process/background/health overhead"
+}

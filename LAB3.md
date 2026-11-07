@@ -585,6 +585,10 @@ Constant arrival 167 ~2C, 3 replicas. Kill may be discovered by scaler and remov
 
 C3参数来源：`review/c1-baseline-cpu.json` 是C1前60秒内的原始Prometheus查询；`review/c3-calibration.json` 保存U和round(U/0.85×100)的配额选择。每个实例的CPU和按backend的p99保存在对应 `runs/<名字>/prometheus/`。
 
+### C3 按实例延迟核对
+
+在负载开始后70–170秒的注入窗口内，对Prometheus按backend计算的每秒p99估算值取时间中位数：不摘除时8101为18.78ms、限额至15%的8102为41.36ms、8103为18.90ms。计算方法见`review/analyze-c3.py`，原始查询和结果见`runs/c3-slow/prometheus/backend_p99.json`。该时间中位数不是合并请求样本的整体p99。全程客户端p99：不摘除17.54ms，离群摘除16.50ms；两组均无200ms缺口。离群摘除后8102在注入后69秒首次被摘除，共摘除2次；复核表见`review/C3-review.md`。
+
 ## 5. 任务 D：发布与自愈
 
 
@@ -735,6 +739,15 @@ sum(changes(process_start_time_seconds{job="instances"}[10m]))
 
 原始返回值：`runs/d2-heal/restart-query.json`。重启时间与缺口分别在 `instances.csv` 和 `timeline.csv`，按同一时间窗对照；`changes`在采样遗漏时可能少计，需与systemd计数交叉检查。
 
+### D1 发布时长与结果对照
+
+| 做法 | 替换动作跨度 | 从首次新实例创建到全部新实例首次就绪 | 到最后旧实例停止 | 错误数 | 缺口 |
+|---|---:|---:|---:|---:|---:|
+| 直接替换 | 约10.1秒（30.7→40.8秒） | 约72.2秒（30.7→102.9秒） | 约10.1秒 | 9269 | 68秒 |
+| 就绪加排空 | 逐个完成 | 约255.2秒（30.6→285.8秒） | 约257.5秒（30.6→288.1秒） | 0 | 0秒 |
+
+时间来自第5节实例表，原始文件为各自`instances.csv`。直接替换的动作跨度不含脚本最后的5秒等待，也不代表新版本已经可用；就绪和旧实例停止是不同结束口径。
+
 ## 6. 分析问题
 
 ### 问题 1：配额
@@ -751,11 +764,77 @@ sum(changes(process_start_time_seconds{job="instances"}[10m]))
 
 ### 问题 4：发布与自愈
 
-证据见第5节实例表、`runs/d2-heal/instances.csv`和重启查询。直接替换在30.7、35.7、40.8秒杀掉旧实例，新版本到92.9、97.9、102.9秒才就绪，期间连接中断、未就绪及无可用后端导致9269个错误、68秒缺口。排空加就绪先增加新实例并等其就绪，再等待旧实例的在途请求；本次零错误，但从30.6秒首次创建到288.1秒最后旧实例停止约257.5秒，最多同时占用4个实例。D2每个实例均重启6次，共出现89秒缺口、13227个错误，重启集中反复发生，不能假定冗余实例的故障独立。自动重启恢复进程但没有修复持续泄漏，应同时告警重启频率、可用实例及错误。`changes(process_start_time_seconds[10m])`结果20，systemd的三个NRestarts合计18；查询覆盖窗口、抓取及生命周期统计不同，不能直接视作相同计数，应按时间戳交叉核对。
+证据见第5节实例表、`runs/d2-heal/instances.csv`和重启查询。直接替换在30.7、35.7、40.8秒杀掉旧实例，新版本到92.9、97.9、102.9秒才就绪，期间连接中断、未就绪及无可用后端导致9269个错误、68秒缺口。排空加就绪先增加新实例并等其就绪，再等待旧实例的在途请求；本次零错误，但从30.6秒首次创建到288.1秒最后旧实例停止约257.5秒，最多同时占用4个实例。D2每个实例均重启6次，共出现89秒缺口、13227个错误，重启集中反复发生，不能假定冗余实例的故障独立。自动重启恢复进程但没有修复持续泄漏，应同时告警重启频率、可用实例及错误。`changes(process_start_time_seconds[10m])`结果20，systemd的三个NRestarts合计18；10分钟窗口从19:06:04开始，覆盖前一轮发布的末段；8101和8102在该窗口内各包含一次旧版本到新实例的启动时间变化。单独对自愈480秒查询时，三个实例均各变化6次，与systemd一致。证据见`runs/d2-heal/prometheus/prior-window-start-times.json`和`review/analyze-d2.py`；不同窗口不能直接比较。
 
 ## 7. 选做记录
 
-必做提交时O1–O7尚未执行；以必做完成的Git提交和 mandatory-complete 标记为分界，随后追加独立预测、数据与分析。
+必做基线为提交 `6b62db0460b470f66c02e2aea37bcd86de16fc6a`，选做在该提交与 `mandatory-complete` 标记之后执行。各项先保存预测，再运行，原始记录和补测均保留。
+
+### O1 GOMEMLIMIT
+
+预测见`runs/predictions/o1.md`。相同200MiB硬限制和禁用swap下，原A3在20rps阶段成功36/396次后OOM；设置`GOMEMLIMIT=170MiB`后该阶段成功393/396次，随后仍OOM，30rps阶段无成功。设置GOMEMLIMIT的10rps阶段GC频率1.57143次/s、CPU每请求1.9539ms；20rps阶段GC频率3.07143次/s、CPU每请求1.44597ms，见`runs/o1-gomemlimit/red.csv`。原A3的20rps服务指标因OOM缺样，无法做同阶段GC和CPU的可靠定量比较。GOMEMLIMIT是Go运行时的软目标，不能替代cgroup的MemoryMax硬限制，也不保证活跃数据和其他内存开销不会导致OOM。结果限于本次负载。
+
+### O2 两层伸缩
+
+预测见`runs/predictions/o2.md`。在必做B2 CPU方案的相同曲线下，模拟前两个空位可用、额外实例需等待240秒。新增8103、8104在第156.9秒创建、第417.9秒启动、第480.9秒首次就绪；相对第120秒的爬升起点约360.9秒。常规B2第一新增实例在第226.2秒就绪，从爬升起约106.2秒。额外等待240秒，加上首次决策在本次晚约14.7秒，使两者相差约254.7秒。
+
+| 方案 | 缺口 | 错误 | 实例·分钟 | 证据 |
+|---|---:|---:|---:|---|
+| 必做B2 CPU | 100秒 | 18309 | 37.0 | `runs/b2-cpu/summary.md` |
+| O2 节点等待 | 338秒 | 80381 | 36.8 | `runs/o2-node-delay/summary.md` |
+
+汇总工具将“创建→启动”的261秒列为拉镜像；本项其中240秒是模拟节点等待，正常模拟拉镜像约21秒，不能称真实镜像拉取耗时261秒。实例·分钟按创建时开始计算，已包含等待期间，未单独模拟节点成本；两次决策时刻和云主机扰动也不同，因此缺口差异不能全归因于240秒。修改的可选参数和边界测试见`cmd/scaler/`与`review/o2-build-test.log`。
+
+### O3 扩错层：共享磁盘写入
+
+预测见`runs/predictions/o3-initial-512.md`和`o3-comparison-512.md`。各实例使用`-sync each`，每条记录等待同步，日志分别位于同一块虚拟磁盘上的实例目录。首轮128MiB以及补测512MiB的单实例在高负载均OOM，过程和未能保全的首轮iostat文本见`review/O3-preflight-review.md`；首轮监控历史已单独导出。512MiB校准中600rps阶段无错误、成功吞吐609.3rps，但p99=1449.97ms，已经超过200ms阈值；按无错误上限乘0.7得到426.51rps的容量线，用于构造171→1710rps曲线，并不代表600rps满足延迟目标。
+
+| 方案 | 峰值阶段计划时长 | 峰值成功吞吐 | 全程缺口 | 全程错误率 | OOM死亡次数 | 证据 |
+|---|---:|---:|---:|---:|---:|---|
+| 固定2实例 | 300秒 | 20.5 rps | 391秒 | 90.48% | 6 | `runs/o3-write-fixed2-512/` |
+| CPU反应式 | 300秒 | 25.6 rps | 434秒 | 91.38% | 6 | `runs/o3-write-cpu-512/` |
+| 到达率反应式 | 300秒 | 44.0 rps | 373秒 | 88.92% | 8 | `runs/o3-write-qps-512/` |
+| 固定4实例 | 两个各30秒的恒定峰值 | 全程1711.8 rps | 0秒 | 0% | 0 | `runs/o3-write-four-512/` |
+
+固定4实例的60秒短测全部102710个请求成功，全程客户端p99=43.07ms；其第一阶段去掉前5秒的25次`iostat`采样中，vda平均`%util`为100%、平均设备flush约1493.8次/秒，见`review/o3-derived.json`和`review/o3-iostat.log`。虚拟磁盘的`%util`与设备flush并不直接等同于物理硬盘容量或应用的fsync次数。三组630秒峰值后段包含实例OOM、重建及无可用后端，不能将其平均吞吐或平均磁盘利用率当作纯磁盘上限；固定4只测了60秒，也不能直接证明同等条件下可持续300秒。
+
+本次数据表明：扩容到4个写入实例在该短测中确实提高了吞吐，独立日志文件上的同步操作可能重叠；共享设备仍有有限容量，不能据此推出能无限线性扩张。CPU反应式在第171.9秒信号0.439、低于目标0.7，未扩容，两实例随后OOM，之后的`create 2`是补足最少实例。到达率方案第157秒决定扩到4，但需要等待新实例就绪；它的最终结果仍受8次OOM影响。三组长曲线的峰值发送滞后p99为8.52～10.76ms，压测端出现发送滞后警告；成功请求p99不包含失败和未发送请求，不能单独代表用户体验。具体见各`steps.csv`。因此本实验说明单一CPU信号可能漏掉写入排队，也说明内存限制、健康检查和共享I/O共同影响了结果，不能把全部故障归因于单一磁盘瓶颈。
+
+额外的实例内存事件采样为`review/o3-cgroup-all.jsonl`，写入日志保全链接和归档存于服务器`~/lab3-runtime-evidence/`；保全在部分早期OOM后才开始，不能补回已删除的早期实例日志。`review/o3-guard.log`显示整机保护只记录启动，没有触发。完整口径和限制见`review/O3-preflight-review.md`。
+
+### O4 Kubernetes HPA
+
+预测见`runs/predictions/o4.md`。使用k3s v1.37.2+k3s1、原生HPA，最少2、最多4个Pod，CPU请求与上限均250m，HPA目标70%，应用预热60秒；Metrics Server配置采样间隔15秒。压测采用与必做B2相同的630秒曲线。部署与指标服务配置、版本、原始事件和定期快照保存在`review/o4/`及`runs/o4-hpa/`。
+
+| 方案 | 全程缺口 | 全程错误 | 峰值阶段客户端p99 | 实例时间 | 证据 |
+|---|---:|---:|---:|---:|---|
+| 必做B2 CPU | 100秒 | 18309 | 1638.26ms | 37.0实例·分钟 | `runs/b2-cpu/` |
+| Kubernetes HPA | 334秒 | 23740 | 1835.52ms | 约32.74 Pod·分钟 | `runs/o4-hpa/` |
+
+两组均发送123254个请求；客户端p99只包含成功请求。HPA另有54550个成功但超过200ms的请求。O4的Pod·分钟是对存在中的Pod数做采样积分，包含尚未就绪的Pod；116个Pod快照无缺失、采样间隔中位5.47秒，最大5.62秒，首个快照比负载起点晚0.324秒并向前外推。它是近似值，必做B2的实例·分钟按生命周期事件计算，不能把两者当作完全同精度。
+
+负载21:02:18开始、21:04:18开始爬升。Kubernetes事件记录21:06:07将副本从2扩至3，监控约21:07:28首次看到3个Pod均就绪；21:07:37决定扩至4，约21:08:46首次看到4个均就绪。由于状态约每5.5秒采样，就绪时刻有采样误差。期间事件包括CPU指标暂不可用、就绪探针503或超时；这些观察说明控制器与就绪状态会影响决策，但不足以单独证明某一因素是唯一原因。
+
+该测试使用预先导入的本地缓存镜像，不模拟必做scaler的20秒拉镜像；Pod应用和B2均为Go 1.26、GOMAXPROCS=1。O4流量经lbd转发到Kubernetes ClusterIP，再由Service分配连接；必做lbd直接对实例轮询请求，因此连接复用及负载分配也是差异来源。21:11:19各Pod的原始指标快照见`review/o4/pod-metrics-snapshot.json`，其中第四个Pod没有出现完成业务请求的计数；各Pod年龄不同，不能直接比较累计计数为同一时间窗的流量份额。两次还相隔一天，Kubernetes控制面与云主机干扰不同，因此结果反映本次完整配置的差异，不可全部归因于HPA算法。API临时访问限制已移除，本次集群应用及shim进程已停止，配置与镜像保留供复现。为避免官方批量清理脚本影响其他网络配置，主机上的cni0、flannel.1及相关网络规则暂时保留；现场复现或检查后再核对清理范围。
+
+### O5：HAProxy 对照
+
+使用 HAProxy 轮询三实例，主动 HTTP 检查间隔 1 秒、超时 500 ms、fall 3、rise 2；实际业务请求经过 HAProxy，辅助 lbd 仅供 scaler 注册。240 秒、167 rps 的停止及暂停故障实验，客户端 40,264 次请求中错误 381 次，缺口 10 秒；必做 lbd 对照为 182 次错误、缺口 6 秒。HAProxy 自身每秒采样的状态显示，停止后约 3.08 秒、暂停后约 5.17 秒首次观测为 DOWN；采样精度约 1 秒。具体检查策略、运行环境和采样都会影响结果，单次实验不能推及所有配置。
+
+慢实例实验将 8102 CPU 配额降到 15% 持续约 120 秒；HAProxy 健康检查没有把它标记为 DOWN，40,264 次请求全部成功，全程客户端 p99 为 17.20 ms、没有缺口。这里只配置主动健康检查，没有配置业务延迟离群摘除；健康检查未摘除不能证明业务延迟没有变化。原始数据在 `runs/o5-c1`、`runs/o5-c3`，自身状态分析在 `review/o5/derived.json`；run3 摘要中 lbd 判定表属于辅助组件，不能当作 HAProxy 判定。
+
+### O6：双机对照
+
+在同一 VPC 内，将 loadgen 与 lbd 移至第二台主机；同一后端、同样的 20/40/60/80/100 rps 各 20 秒。本机和双机各发出 5,992 次请求、均零错误；100 rps 阶段本机 p99 66.04 ms，双机 60.95 ms；全程分别为 47.62 和 43.46 ms。两组仅各一次，p99 为成功请求的分位数，不能据此认为网络让服务变快：迁移压测进程同时减少了服务器的 CPU/SMT 竞争，且主机和网络均有波动。原始结果见 `runs/o6-one-host` 与 `runs/o6-two-hosts`，第二台的网络采样见 `review/o6/second-host`。
+
+实验期间使用主机临时防火墙规则，仅允许第二台内网地址访问后端 8080；完成后已移除该规则并停止实验服务。未取得云平台安全组配置，无法确认课程要求的安全组规则是否已设置；因此这里是主机防火墙控制下的双机测量，安全组要求仍需在云平台核验。
+
+### O7：迁移到小组项目
+
+使用 IssueScope 当前工作区代码快照（基础提交 `d539c02b11f0f49ba85ce409e4a54b8c4ce6245f`，包含当时未提交修改），运行真实 `/api/issues/analyze`，一个 Python worker、绑 CPU 1、内存上限 512 MiB，禁用数据库及外部模型等集成，使用合成请求。指标测试 3 项通过，依赖版本见 `review/o7/requirements-frozen.txt`。先校准每次请求约 2.64 ms CPU，再以 152 rps 对比 CPUQuota 100% 与 50%，各 60 秒、同一进程。
+
+两组各 9,090 次请求、均零错误；100% 配额全程 p99 为 13.72 ms，50% 为 24.57 ms；逐 30 秒的 p99 分别为 15.06/10.82 ms 与 13.58/69.87 ms。按 cgroup 首尾采样计算，100% 平均 0.359 核、节流 0/604 个周期；50% 平均 0.358 核、节流 45/604 个周期。采样窗口略长于压测，结果反映本次条件而非普遍倍数；50% 下虽平均占用低于半核，短周期突发仍可触发节流。详见 `runs/o7-calibration`、`runs/o7-q100`、`runs/o7-q50` 和 `review/o7/derived.json`。初次测试因缺异步测试插件失败，补齐后通过，失败记录也保留。
+
 
 ## 8. 成员分工
 
@@ -774,3 +853,24 @@ sum(changes(process_start_time_seconds{job="instances"}[10m]))
 单机、SMT共享、云邻居、低样本逐秒p99、模拟拉镜像与预热、采样周期、成功请求分位数和缺口阈值均影响结论。不能平均不同阶段/实例的p99，也不能将p99代入Little定律。OOM后服务缺样原样保留。各结论限定于本次配置和本组实测。
 
 完整过程与参数：review目录；原始数据：runs；校验和：review/raw-sha256.txt；独立一致性核对：review/mandatory-derived.json。正式复现命令与答辩分工另附review材料。
+# O1 prediction before measurement
+GOMEMLIMIT=170MiB is a soft Go runtime memory target, not a cgroup hard bound and not exactly RSS. At MemoryMax=200MiB it should trigger GC earlier, possibly avoid/delay OOM for10/20rps, increase GC frequency and CPU cost. Live memory at30rps and transient allocations may still exceed the target and kill the process. Compare original A3, preserve any failures rather than claim GOMEMLIMIT guarantees survival.
+# O2 prediction before measurement
+Two existing-node slots, two extra instances each wait240s before normal20s pull and60s warmup. Same CPU reactive signal and same plan 33@120s,33~330@30s,330@300s,330~33@60s,33@120s as B2. First additional ready instance expected roughly 240s later than B2, around5.5-6min after ramp instead of~2min; longer deficit. Extra wait is simulation, not actual cloud node provisioning. Instance-minutes include reserved/pulling lifetime as in B.
+# O3 initial prediction before write calibration
+All instances sync each request to separate log files on one shared virtual disk. CPU may remain low while fsync queues. More instances cannot multiply the disk's physical capacity, but independent writers can overlap I/O and improve throughput until a shared device or CPU ceiling. CPU-triggered reactive scaling may fail to respond to disk-limited delays. Arrival-based scaling may add instances but cannot guarantee proportional TPS. Calibrate the write path separately; do not reuse read CPU capacity.
+# O3 initial prediction before write calibration
+All instances sync each request to separate log files on one shared virtual disk. CPU may remain low while fsync queues. More instances cannot multiply the disk's physical capacity, but independent writers can overlap I/O and improve throughput until a shared device or CPU ceiling. CPU-triggered reactive scaling may fail to respond to disk-limited delays. Arrival-based scaling may add instances but cannot guarantee proportional TPS. Calibrate the write path separately; do not reuse read CPU capacity.
+The earlier exploratory run hit an OOM at the default 128MiB per instance. This repeat uses 512MiB for every instance; this should reduce memory interference but does not guarantee against OOM. Preserve and compare any memory events.
+# O3 comparison prediction before fixed/reactive runs
+Write calibration review/o3-capacity.json, plan 171@120s,171~1710@30s,1710@300s,1710~171@60s,171@120s. CPU-based reactive2..4 may stay at2 because latency is disk wait, not high CPU; QPS-based target 426.50999999999993 can request4 but cannot create independent disks. Four fixed writers may improve overlapping fsync yet total TPS should eventually plateau; evaluate queue depth and await, not CPU alone. Identical write payload, sync each, CPU25% and memory512MiB per instance, and shared disk throughout.
+# O4 prediction before HPA workload
+Same plan 33@120s,33~330@30s,330@300s,330~33@60s,33@120s, min2/max4 CPU70%, request/limit250m each. Real Kubernetes CPU metrics and default HPA initialization/readiness treatment can delay decisions compared with scaler; cached imported image skips the simulated20s pull, so startup paths differ. Expect deficits while 60s warmup completes, with magnitude determined by measured HPA and Metrics Server timing. Control-plane overhead on this two-vCPU SMT host limits direct absolute comparison. App pinnedCPU1, generatorCPU0. Raw Pod/HPA/events/metrics will distinguish causes.
+# O5 prediction before fault runs
+HAProxy active HTTP readiness checks use interval1s,timeout500ms,fall3,rise2 and round-robin, matching lbd's broad default policy. Stop/pause should be marked down within several checks, with connection-refused and timeout timing differing. Slow CPU quota 15% keeps lightweight readiness healthy, so default HAProxy checks may miss high business p99 just as lbd does. No latency outlier policy is configured; compare with lbd default and optional outlier separately. Workload 167 rps,3instances. HAProxy raw stats determine its transitions; lbd's admin-only events are not presented as HAProxy detections.
+# O6 prediction before local/remote comparison
+One main-host instance pinnedCPU1 withCPUQuota25%,Memory128M,work1000000,warmup60s. Both cases use20/40/60/80/100rps20s perphase andlbd round-robin. Localcase loadgen/lbd CPU0 onmain; remotecase both CPU0 onsecondhost in sameVPC. Network adds RTT; moving generator/lbd offmain also removes their SMT contention, so observed differences cannot be attributed to network alone. Keep small read payload and compare clientlatency,errors,serverCPU/throttle andTCPstats. Only private192.168.0.7 may reach mainprivate8080; never openpublicaccess. No scaler-based instance-minute calculation for manual singleinstance.
+# O7 prediction before calibration
+Real IssueScope classification endpoint, single worker, pinnedCPU1,MemoryMax512M,external integrations disabled. First calibrate CPU cost at100% with60rps; then setR to about0.4core demand. At50% average demand can remain below quota while request bursts cause cgroup throttling and larger p99. One Python worker may serialize computation; do not assume the exact Go outcome transfers. Monitor CPU-period counts and actual client results. Soft service health is /api/health, not a readiness guarantee for all dependencies.
+# O7 comparison prediction before q100/q50
+Calibrated R=152 rps from CPU cost in review/o7/calibration.json. Expected average about0.4core at unchanged synthetic input. Compare100% vs50% without restarting worker. Predict larger throttled-period ratio and tail latency at50%, but measured magnitude is workload-dependent. Both use two30s phases and same input, one worker,CPU1,MemoryMax512M.

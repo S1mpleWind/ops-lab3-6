@@ -1,0 +1,91 @@
++ 2026-11-07T21:00:41+08:00 7: LBPID=
++ 2026-11-07T21:00:41+08:00 7: MONPID=
++ 2026-11-07T21:00:41+08:00 23: trap cleanup EXIT
++ 2026-11-07T21:00:41+08:00 24: bash review/o4/setup.sh
+6b62db0460b470f66c02e2aea37bcd86de16fc6a
+namespace/lab3 created
+deployment.apps/enrolld created
+service/enrolld created
+horizontalpodautoscaler.autoscaling/enrolld created
+Waiting for deployment "enrolld" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "enrolld" rollout to finish: 1 of 2 updated replicas are available...
+deployment "enrolld" successfully rolled out
+O4_CLUSTER_READY
++ 2026-11-07T21:02:10+08:00 25: source review/capacity.env
+++ 2026-11-07T21:02:10+08:00 1: C=83.50999999999999
+++ 2026-11-07T21:02:10+08:00 2: P=330
+++ 2026-11-07T21:02:10+08:00 3: BASE=33
+++ 2026-11-07T21:02:10+08:00 4: LOAD=167
+++ 2026-11-07T21:02:10+08:00 26: scripts/plan.sh 33 330
++ 2026-11-07T21:02:10+08:00 26: PLAN=33@120s,33~330@30s,330@300s,330~33@60s,33@120s
++ 2026-11-07T21:02:10+08:00 27: mkdir -p data/o4
++ 2026-11-07T21:02:10+08:00 28: cat
++ 2026-11-07T21:02:10+08:00 32: cat runs/predictions/o4.md
++ 2026-11-07T21:02:10+08:00 33: LBPID=1907344
++ 2026-11-07T21:02:10+08:00 33: taskset -c 0 bin/lbd -addr 127.0.0.1:18080 -events data/o4/lbd-events.csv
++ 2026-11-07T21:02:10+08:00 34: sleep 3
+++ 2026-11-07T21:02:13+08:00 35: k3s kubectl get svc enrolld -n lab3 -o 'jsonpath={.spec.clusterIP}'
++ 2026-11-07T21:02:13+08:00 35: SVC=10.43.9.115
++ 2026-11-07T21:02:13+08:00 36: curl -fsS -X POST 'http://127.0.0.1:8090/backends?addr=10.43.9.115:8081&init=down'
+ok
++ 2026-11-07T21:02:13+08:00 37: sleep 5
++ 2026-11-07T21:02:18+08:00 38: MONPID=1907391
++ 2026-11-07T21:02:18+08:00 38: python3 review/o4/monitor.py review/o4
++ 2026-11-07T21:02:18+08:00 39: DATA=data/o4
++ 2026-11-07T21:02:18+08:00 39: scripts/run3.sh o4-hpa -url http://127.0.0.1:18080/api/courses/1 -plan 33@120s,33~330@30s,330@300s,330~33@60s,33@120s
+curl: (7) Failed to connect to 127.0.0.1 port 8091 after 0 ms: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 8091 after 0 ms: Connection refused
+== loadgen（结果写进 runs/o4-hpa/）
+loadgen：GET http://127.0.0.1:18080/api/courses/1，5 个阶段共 10m30s，到达过程 poisson，超时 2s，GOMAXPROCS=1
+阶段 1/5：目标 33 请求/秒，已发出 3950，已成功 3950，在途 0，压测机 CPU 1%
+阶段 2/5：目标 33~330 请求/秒，已发出 5434，已成功 5155，在途 279，压测机 CPU 3%
+阶段 3/5：目标 330 请求/秒，已发出 99155，已成功 75343，在途 125，压测机 CPU 4%
+阶段 4/5：目标 330~33 请求/秒，已发出 10742，已成功 10742，在途 0，压测机 CPU 3%
+阶段 5/5：目标 33 请求/秒，已发出 3973，已成功 3971，在途 2，压测机 CPU 1%
+等待在途的 2 个请求结束（最多 2s）…
+step  target_rps    sent     ok  error_rate  mean_ms  p50_ms   p99_ms   max_ms  slo_good  lag_p99_ms  gen_cpu_pct  
+   1          33    3950   3950      0.0000     5.68    5.50     9.16    13.74    1.0000        1.07            1  
+   2         182    5434   5381      0.0098   170.63   30.07  1598.06  1990.95    0.7431        1.36            3  
+   3         330   99155  75468      0.2389   512.91  413.27  1835.52  2001.40    0.2586        1.98            4  
+   4         182   10742  10742      0.0000   214.23   78.20  1219.75  1879.96    0.6851        1.25            3  
+   5          33    3973   3973      0.0000     5.69    5.52     9.26    14.32    1.0000        1.08            1  
+ all              123254  99514      0.1926   421.78  268.10  1794.55  2001.40    0.3648        1.82            3  
+# o4-hpa
+
+负载共 630 秒；时间都是负载开始后的秒数。
+
+## 缺口（出错，或 p99 > 200 ms 的秒）
+
+| 起 | 止 | 秒数 | 发出 | 错误 | 慢（成功但超过阈值） |
+|---|---|---|---|---|---|
+| 142 | 474 | 332 | 107816 | 23740 | 54543 |
+| 475 | 477 | 2 | 380 | 0 | 5 |
+
+缺口共 334 秒；第一段从第 142 秒到第 474 秒。
+全程发出 123254 个请求，错误 23740 个（19.26%），成功但超过阈值 54550 个（44.26%）。
+
+完成：runs/o4-hpa
++ 2026-11-07T21:12:50+08:00 40: kill -TERM 1907391
++ 2026-11-07T21:12:50+08:00 40: wait 1907391
++ 2026-11-07T21:12:51+08:00 40: MONPID=
++ 2026-11-07T21:12:51+08:00 41: k3s kubectl get pods,hpa,deploy,svc -n lab3 -o json
++ 2026-11-07T21:12:52+08:00 42: k3s kubectl describe hpa enrolld -n lab3
++ 2026-11-07T21:12:52+08:00 43: k3s kubectl get events -n lab3 -o json
++ 2026-11-07T21:12:52+08:00 44: cp review/o4/kubernetes-states.jsonl runs/o4-hpa/
++ 2026-11-07T21:12:52+08:00 45: kill 1907344
++ 2026-11-07T21:12:52+08:00 45: wait 1907344
++ 2026-11-07T21:12:52+08:00 45: LBPID=
++ 2026-11-07T21:12:52+08:00 46: echo $'O4_COMPLETE\r'
+O4_COMPLETE
++ 2026-11-07T21:12:52+08:00 1: cleanup
++ 2026-11-07T21:12:52+08:00 9: '[' -z '' ']'
++ 2026-11-07T21:12:52+08:00 10: '[' -z '' ']'
++ 2026-11-07T21:12:52+08:00 11: '[' -f review/o4/k3s-owned ']'
++ 2026-11-07T21:12:52+08:00 12: systemctl stop k3s
++ 2026-11-07T21:12:55+08:00 13: '[' -x /usr/local/bin/k3s-killall.sh ']'
++ 2026-11-07T21:12:55+08:00 15: '[' -f review/o4/firewall-owned ']'
++ 2026-11-07T21:12:55+08:00 16: iptables -w -D INPUT -i eth0 -p tcp --dport 16443 -j LAB3O4API
++ 2026-11-07T21:12:55+08:00 17: iptables -w -F LAB3O4API
++ 2026-11-07T21:12:55+08:00 18: iptables -w -X LAB3O4API
++ 2026-11-07T21:12:55+08:00 19: mv review/o4/firewall-owned review/o4/firewall-removed
++ 2026-11-07T21:12:55+08:00 21: chown -R sbse:sbse review/o4 runs data/o4

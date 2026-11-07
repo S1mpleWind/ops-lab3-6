@@ -1,0 +1,5 @@
+db11e1383bc46f1944eb619d5eb80c3d246338c802faea8a1d2e14a2c1b2e094  /home/sbse/lab3-runtime-evidence/o3-write-one-512-data.tar.gz
+da22d8938fa1428075e093951202f2d4a8fcce5dbb664de0039fbbd7a5b230c2  /home/sbse/lab3-runtime-evidence/o3-write-fixed2-512-data.tar.gz
+7d78de50d2ee2336cb80d15fc61844033a6203a3556a681bea9ebd9b6dac3c98  /home/sbse/lab3-runtime-evidence/o3-write-cpu-512-data.tar.gz
+c50db9bb14824f17a99bbd5671c6007dc9fbeae82372e948d126f6ae07da3c7e  /home/sbse/lab3-runtime-evidence/o3-write-qps-512-data.tar.gz
+29c11a943d336546ac5badb96cee83c34e9b81be124f9dcca1eece83df5961b4  /home/sbse/lab3-runtime-evidence/o3-write-four-512-data.tar.gz

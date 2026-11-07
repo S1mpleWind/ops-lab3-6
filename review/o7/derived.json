@@ -1,0 +1,16 @@
+{
+  "100": {
+    "seconds": 61.33794283866882,
+    "avg_cores": 0.3590174039243654,
+    "periods": 604,
+    "throttled_periods": 0,
+    "throttled_seconds": 0.0
+  },
+  "50": {
+    "seconds": 61.32559037208557,
+    "avg_cores": 0.357952020792808,
+    "periods": 604,
+    "throttled_periods": 45,
+    "throttled_seconds": 0.621672
+  }
+}

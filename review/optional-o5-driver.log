@@ -1,0 +1,827 @@
++ 2026-11-07T21:17:27+08:00 8: mkdir -p review/o5
++ 2026-11-07T21:17:27+08:00 9: command -v haproxy
++ 2026-11-07T21:17:27+08:00 9: apt-get update
++ 2026-11-07T21:17:33+08:00 9: DEBIAN_FRONTEND=noninteractive
++ 2026-11-07T21:17:33+08:00 9: apt-get install -y haproxy
++ 2026-11-07T21:17:38+08:00 10: systemctl stop haproxy
++ 2026-11-07T21:17:38+08:00 11: haproxy -vv
++ 2026-11-07T21:17:38+08:00 12: haproxy -c -f review/o5/haproxy.cfg
++ 2026-11-07T21:17:38+08:00 13: source review/capacity.env
+++ 2026-11-07T21:17:38+08:00 1: C=83.50999999999999
+++ 2026-11-07T21:17:38+08:00 2: P=330
+++ 2026-11-07T21:17:38+08:00 3: BASE=33
+++ 2026-11-07T21:17:38+08:00 4: LOAD=167
++ 2026-11-07T21:17:38+08:00 13: source review/slow.env
+++ 2026-11-07T21:17:38+08:00 1: SLOW=15
++ 2026-11-07T21:17:38+08:00 14: cat
++ 2026-11-07T21:17:38+08:00 18: cat runs/predictions/o5.md
++ 2026-11-07T21:17:38+08:00 19: LBPID=
++ 2026-11-07T21:17:38+08:00 19: SCPID=
++ 2026-11-07T21:17:38+08:00 19: HAPID=
++ 2026-11-07T21:17:38+08:00 19: MONPID=
++ 2026-11-07T21:17:38+08:00 23: trap cleanup EXIT
++ 2026-11-07T21:17:38+08:00 26: taskset -c 0 bin/lbd -addr 127.0.0.1:18080
++ 2026-11-07T21:17:38+08:00 26: LBPID=1920488
++ 2026-11-07T21:17:38+08:00 26: sleep 3
++ 2026-11-07T21:17:41+08:00 27: startscale c1
++ 2026-11-07T21:17:41+08:00 24: stopscale
++ 2026-11-07T21:17:41+08:00 20: '[' -n '' ']'
++ 2026-11-07T21:17:41+08:00 24: SCPID=1920508
++ 2026-11-07T21:17:41+08:00 24: taskset -c 0 bin/scaler -prom http://127.0.0.1:19090 -mode fixed -replicas 3
+++ 2026-11-07T21:17:41+08:00 24: seq 1 150
++ 2026-11-07T21:17:41+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:17:41+08:00 24: sleep 1
++ 2026-11-07T21:17:42+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:17:42+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:17:42+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:17:42+08:00 24: sleep 1
++ 2026-11-07T21:17:43+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:17:43+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:17:43+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:17:43+08:00 24: sleep 1
++ 2026-11-07T21:17:44+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:17:44+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:17:44+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:17:44+08:00 24: sleep 1
++ 2026-11-07T21:17:45+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:17:45+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:17:45+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:17:45+08:00 24: sleep 1
++ 2026-11-07T21:17:46+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:17:46+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:17:46+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:17:46+08:00 24: sleep 1
++ 2026-11-07T21:17:47+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:17:47+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:17:47+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:17:47+08:00 24: sleep 1
++ 2026-11-07T21:17:48+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:17:48+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:17:48+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:17:48+08:00 24: sleep 1
++ 2026-11-07T21:17:49+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:17:49+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:17:49+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:17:49+08:00 24: sleep 1
++ 2026-11-07T21:17:50+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:17:50+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:17:50+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:17:50+08:00 24: sleep 1
++ 2026-11-07T21:17:51+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:17:51+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:17:51+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:17:51+08:00 24: sleep 1
++ 2026-11-07T21:17:52+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:17:52+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:17:53+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:17:53+08:00 24: sleep 1
++ 2026-11-07T21:17:54+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:17:54+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:17:54+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:17:54+08:00 24: sleep 1
++ 2026-11-07T21:17:55+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:17:55+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:17:55+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:17:55+08:00 24: sleep 1
++ 2026-11-07T21:17:56+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:17:56+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:17:56+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:17:56+08:00 24: sleep 1
++ 2026-11-07T21:17:57+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:17:57+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:17:57+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:17:57+08:00 24: sleep 1
++ 2026-11-07T21:17:58+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:17:58+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:17:58+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:17:58+08:00 24: sleep 1
++ 2026-11-07T21:17:59+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:17:59+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:17:59+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:17:59+08:00 24: sleep 1
++ 2026-11-07T21:18:00+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:00+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:00+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:00+08:00 24: sleep 1
++ 2026-11-07T21:18:01+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:01+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:01+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:01+08:00 24: sleep 1
++ 2026-11-07T21:18:02+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:02+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:02+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:02+08:00 24: sleep 1
++ 2026-11-07T21:18:03+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:03+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:03+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:03+08:00 24: sleep 1
++ 2026-11-07T21:18:04+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:04+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:04+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:04+08:00 24: sleep 1
++ 2026-11-07T21:18:05+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:05+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:05+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:05+08:00 24: sleep 1
++ 2026-11-07T21:18:06+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:06+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:06+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:06+08:00 24: sleep 1
++ 2026-11-07T21:18:07+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:07+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:07+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:07+08:00 24: sleep 1
++ 2026-11-07T21:18:08+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:08+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:08+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:08+08:00 24: sleep 1
++ 2026-11-07T21:18:09+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:09+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:09+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:09+08:00 24: sleep 1
++ 2026-11-07T21:18:10+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:10+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:10+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:10+08:00 24: sleep 1
++ 2026-11-07T21:18:11+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:11+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:11+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:11+08:00 24: sleep 1
++ 2026-11-07T21:18:12+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:12+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:12+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:12+08:00 24: sleep 1
++ 2026-11-07T21:18:13+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:13+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:13+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:13+08:00 24: sleep 1
++ 2026-11-07T21:18:14+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:14+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:14+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:14+08:00 24: sleep 1
++ 2026-11-07T21:18:15+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:15+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:15+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:15+08:00 24: sleep 1
++ 2026-11-07T21:18:16+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:16+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:16+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:16+08:00 24: sleep 1
++ 2026-11-07T21:18:17+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:17+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:17+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:17+08:00 24: sleep 1
++ 2026-11-07T21:18:18+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:18+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:18+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:18+08:00 24: sleep 1
++ 2026-11-07T21:18:19+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:19+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:19+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:19+08:00 24: sleep 1
++ 2026-11-07T21:18:20+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:20+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:20+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:20+08:00 24: sleep 1
++ 2026-11-07T21:18:21+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:21+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:21+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:21+08:00 24: sleep 1
++ 2026-11-07T21:18:22+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:22+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:22+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:22+08:00 24: sleep 1
++ 2026-11-07T21:18:23+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:23+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:23+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:23+08:00 24: sleep 1
++ 2026-11-07T21:18:24+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:24+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:24+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:24+08:00 24: sleep 1
++ 2026-11-07T21:18:25+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:25+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:25+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:25+08:00 24: sleep 1
++ 2026-11-07T21:18:26+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:26+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:26+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:26+08:00 24: sleep 1
++ 2026-11-07T21:18:27+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:27+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:27+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:27+08:00 24: sleep 1
++ 2026-11-07T21:18:28+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:28+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:28+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:28+08:00 24: sleep 1
++ 2026-11-07T21:18:29+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:29+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:29+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:29+08:00 24: sleep 1
++ 2026-11-07T21:18:30+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:30+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:30+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:30+08:00 24: sleep 1
++ 2026-11-07T21:18:31+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:31+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:31+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:31+08:00 24: sleep 1
++ 2026-11-07T21:18:32+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:32+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:32+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:32+08:00 24: sleep 1
++ 2026-11-07T21:18:33+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:33+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:33+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:33+08:00 24: sleep 1
++ 2026-11-07T21:18:34+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:34+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:34+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:34+08:00 24: sleep 1
++ 2026-11-07T21:18:35+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:35+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:35+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:35+08:00 24: sleep 1
++ 2026-11-07T21:18:36+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:36+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:36+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:36+08:00 24: sleep 1
++ 2026-11-07T21:18:37+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:37+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:37+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:37+08:00 24: sleep 1
++ 2026-11-07T21:18:38+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:38+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:38+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:38+08:00 24: sleep 1
++ 2026-11-07T21:18:39+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:39+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:40+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:40+08:00 24: sleep 1
++ 2026-11-07T21:18:41+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:41+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:41+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:41+08:00 24: sleep 1
++ 2026-11-07T21:18:42+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:42+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:42+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:42+08:00 24: sleep 1
++ 2026-11-07T21:18:43+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:43+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:43+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:43+08:00 24: sleep 1
++ 2026-11-07T21:18:44+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:44+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:44+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:44+08:00 24: sleep 1
++ 2026-11-07T21:18:45+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:45+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:45+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:45+08:00 24: sleep 1
++ 2026-11-07T21:18:46+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:46+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:46+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:46+08:00 24: sleep 1
++ 2026-11-07T21:18:47+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:47+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:47+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:47+08:00 24: sleep 1
++ 2026-11-07T21:18:48+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:48+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:48+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:48+08:00 24: sleep 1
++ 2026-11-07T21:18:49+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:49+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:49+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:49+08:00 24: sleep 1
++ 2026-11-07T21:18:50+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:50+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:50+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:50+08:00 24: sleep 1
++ 2026-11-07T21:18:51+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:51+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:51+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:51+08:00 24: sleep 1
++ 2026-11-07T21:18:52+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:52+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:52+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:52+08:00 24: sleep 1
++ 2026-11-07T21:18:53+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:53+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:53+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:53+08:00 24: sleep 1
++ 2026-11-07T21:18:54+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:54+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:54+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:54+08:00 24: sleep 1
++ 2026-11-07T21:18:55+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:55+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:55+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:55+08:00 24: sleep 1
++ 2026-11-07T21:18:56+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:56+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:56+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:56+08:00 24: sleep 1
++ 2026-11-07T21:18:57+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:57+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:57+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:57+08:00 24: sleep 1
++ 2026-11-07T21:18:58+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:58+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:58+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:58+08:00 24: sleep 1
++ 2026-11-07T21:18:59+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:18:59+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:18:59+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:18:59+08:00 24: sleep 1
++ 2026-11-07T21:19:00+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:19:00+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:19:00+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:19:00+08:00 24: sleep 1
++ 2026-11-07T21:19:01+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:19:01+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:19:01+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:19:01+08:00 24: sleep 1
++ 2026-11-07T21:19:02+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:19:02+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:19:02+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:19:02+08:00 24: sleep 1
++ 2026-11-07T21:19:03+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:19:03+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:19:03+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:19:03+08:00 24: sleep 1
++ 2026-11-07T21:19:04+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:19:04+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:19:04+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:19:04+08:00 24: sleep 1
++ 2026-11-07T21:19:05+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:19:05+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:19:05+08:00 24: return
++ 2026-11-07T21:19:05+08:00 27: starthaproxy c1
++ 2026-11-07T21:19:05+08:00 25: HAPID=1922135
++ 2026-11-07T21:19:05+08:00 25: haproxy -db -f review/o5/haproxy.cfg
++ 2026-11-07T21:19:05+08:00 25: sleep 4
++ 2026-11-07T21:19:09+08:00 25: MONPID=1922162
++ 2026-11-07T21:19:09+08:00 25: python3 review/o5/monitor.py review/o5/c1-stats.jsonl
++ 2026-11-07T21:19:09+08:00 28: INJ=1922165
++ 2026-11-07T21:19:09+08:00 29: scripts/run3.sh o5-c1 -url http://127.0.0.1:18081/api/courses/1 -plan 167@240s
+== loadgen（结果写进 runs/o5-c1/）
+loadgen：GET http://127.0.0.1:18081/api/courses/1，1 个阶段共 4m0s，到达过程 poisson，超时 2s，GOMAXPROCS=1
+阶段 1/1：目标 167 请求/秒，已发出 40264，已成功 39880，在途 3，压测机 CPU 3%
+等待在途的 3 个请求结束（最多 2s）…
+step  target_rps   sent     ok  error_rate  mean_ms  p50_ms  p99_ms  max_ms  slo_good  lag_p99_ms  gen_cpu_pct  
+   1         167  40264  39883      0.0095     6.75    5.79   15.88   64.40    0.9905        1.07            3  
+ all              40264  39883      0.0095     6.75    5.79   15.88   64.40    0.9905        1.07            3  
+# o5-c1
+
+负载共 240 秒；时间都是负载开始后的秒数。
+
+## 缺口（出错，或 p99 > 200 ms 的秒）
+
+| 起 | 止 | 秒数 | 发出 | 错误 | 慢（成功但超过阈值） |
+|---|---|---|---|---|---|
+| 59 | 63 | 4 | 647 | 132 | 0 |
+| 159 | 165 | 6 | 1023 | 249 | 0 |
+
+缺口共 10 秒；第一段从第 59 秒到第 63 秒。
+全程发出 40264 个请求，错误 381 个（0.95%），成功但超过阈值 0 个（0.00%）。
+
+## 实例
+
+实例·分钟（从创建算起，只计负载期间）：12.0；同时存在的实例最多 3 个。
+
+| 实例 | 版本 | 创建 | 启动 | 就绪 | 结束 | 拉镜像 s | 启动到就绪 s | 创建到就绪 s | 重启 |
+|---|---|---|---|---|---|---|---|---|---|
+| 127.0.0.1:8101 | v1 | -87.2 | -66.2 | -3.2 | - | 21.0 | 63.0 | 84.0 | 0 |
+| 127.0.0.1:8102 | v1 | -87.2 | -66.2 | -3.2 | 60.8 | 21.0 | 63.0 | 84.0 | 0 |
+| 127.0.0.1:8103 | v1 | -87.2 | -66.2 | -3.2 | - | 21.0 | 63.0 | 84.0 | 0 |
+| 127.0.0.1:8102 | v1 | 60.8 | 81.8 | 144.8 | - | 21.0 | 63.0 | 84.0 | 0 |
+
+## 注入
+
+| 时刻 | 注入 | 对象 | lbd 判定 | 判定用时 s | 恢复 | 恢复用时 s | 注入到判定之间的错误 |
+|---|---|---|---|---|---|---|---|
+| 60.6 | kill | 127.0.0.1:8102 | removed 127.0.0.1:8102 | 0.2 | up 127.0.0.1:8102 | 83.2 | 60 |
+| 160.6 | pause | 127.0.0.1:8103 | down 127.0.0.1:8103 | 2.7 | up 127.0.0.1:8103 | 22.2 | 231 |
+| 180.6 | resume | 127.0.0.1:8103 | - | - | - | - | - |
+
+完成：runs/o5-c1
++ 2026-11-07T21:23:11+08:00 29: wait 1922165
++ 2026-11-07T21:23:11+08:00 30: stophaproxy
++ 2026-11-07T21:23:11+08:00 21: '[' -n 1922162 ']'
++ 2026-11-07T21:23:11+08:00 21: kill -TERM 1922162
++ 2026-11-07T21:23:11+08:00 21: wait 1922162
++ 2026-11-07T21:23:12+08:00 21: MONPID=
++ 2026-11-07T21:23:12+08:00 21: '[' -n 1922135 ']'
++ 2026-11-07T21:23:12+08:00 21: kill 1922135
++ 2026-11-07T21:23:12+08:00 21: wait 1922135
++ 2026-11-07T21:23:12+08:00 21: true
++ 2026-11-07T21:23:12+08:00 21: HAPID=
++ 2026-11-07T21:23:12+08:00 30: cp review/o5/c1-stats.jsonl runs/o5-c1/
++ 2026-11-07T21:23:12+08:00 31: startscale c3
++ 2026-11-07T21:23:12+08:00 24: stopscale
++ 2026-11-07T21:23:12+08:00 20: '[' -n 1920508 ']'
++ 2026-11-07T21:23:12+08:00 20: kill -TERM 1920508
++ 2026-11-07T21:23:12+08:00 20: wait 1920508
++ 2026-11-07T21:23:12+08:00 20: SCPID=
++ 2026-11-07T21:23:12+08:00 24: SCPID=1924302
++ 2026-11-07T21:23:12+08:00 24: taskset -c 0 bin/scaler -prom http://127.0.0.1:19090 -mode fixed -replicas 3
+++ 2026-11-07T21:23:12+08:00 24: seq 1 150
++ 2026-11-07T21:23:12+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:12+08:00 24: sleep 1
++ 2026-11-07T21:23:13+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:13+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:13+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:13+08:00 24: sleep 1
++ 2026-11-07T21:23:14+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:14+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:14+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:14+08:00 24: sleep 1
++ 2026-11-07T21:23:15+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:15+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:15+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:15+08:00 24: sleep 1
++ 2026-11-07T21:23:16+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:16+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:16+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:16+08:00 24: sleep 1
++ 2026-11-07T21:23:17+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:17+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:18+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:18+08:00 24: sleep 1
++ 2026-11-07T21:23:19+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:19+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:19+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:19+08:00 24: sleep 1
++ 2026-11-07T21:23:20+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:20+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:20+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:20+08:00 24: sleep 1
++ 2026-11-07T21:23:21+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:21+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:21+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:21+08:00 24: sleep 1
++ 2026-11-07T21:23:22+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:22+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:22+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:22+08:00 24: sleep 1
++ 2026-11-07T21:23:23+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:23+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:23+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:23+08:00 24: sleep 1
++ 2026-11-07T21:23:24+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:24+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:24+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:24+08:00 24: sleep 1
++ 2026-11-07T21:23:25+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:25+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:25+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:25+08:00 24: sleep 1
++ 2026-11-07T21:23:26+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:26+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:26+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:26+08:00 24: sleep 1
++ 2026-11-07T21:23:27+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:27+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:27+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:27+08:00 24: sleep 1
++ 2026-11-07T21:23:28+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:28+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:28+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:28+08:00 24: sleep 1
++ 2026-11-07T21:23:29+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:29+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:29+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:29+08:00 24: sleep 1
++ 2026-11-07T21:23:30+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:30+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:30+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:30+08:00 24: sleep 1
++ 2026-11-07T21:23:31+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:31+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:31+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:31+08:00 24: sleep 1
++ 2026-11-07T21:23:32+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:32+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:32+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:32+08:00 24: sleep 1
++ 2026-11-07T21:23:33+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:33+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:33+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:33+08:00 24: sleep 1
++ 2026-11-07T21:23:34+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:34+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:34+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:34+08:00 24: sleep 1
++ 2026-11-07T21:23:35+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:35+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:35+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:35+08:00 24: sleep 1
++ 2026-11-07T21:23:36+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:36+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:36+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:36+08:00 24: sleep 1
++ 2026-11-07T21:23:37+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:37+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:37+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:37+08:00 24: sleep 1
++ 2026-11-07T21:23:38+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:38+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:38+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:38+08:00 24: sleep 1
++ 2026-11-07T21:23:39+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:39+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:39+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:39+08:00 24: sleep 1
++ 2026-11-07T21:23:40+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:40+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:40+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:40+08:00 24: sleep 1
++ 2026-11-07T21:23:41+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:41+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:41+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:41+08:00 24: sleep 1
++ 2026-11-07T21:23:42+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:42+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:42+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:42+08:00 24: sleep 1
++ 2026-11-07T21:23:43+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:43+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:43+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:43+08:00 24: sleep 1
++ 2026-11-07T21:23:44+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:44+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:44+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:44+08:00 24: sleep 1
++ 2026-11-07T21:23:45+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:45+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:45+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:45+08:00 24: sleep 1
++ 2026-11-07T21:23:46+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:46+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:46+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:46+08:00 24: sleep 1
++ 2026-11-07T21:23:47+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:47+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:47+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:47+08:00 24: sleep 1
++ 2026-11-07T21:23:48+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:48+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:48+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:48+08:00 24: sleep 1
++ 2026-11-07T21:23:49+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:49+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:49+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:49+08:00 24: sleep 1
++ 2026-11-07T21:23:50+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:50+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:50+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:50+08:00 24: sleep 1
++ 2026-11-07T21:23:51+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:51+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:51+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:51+08:00 24: sleep 1
++ 2026-11-07T21:23:52+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:52+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:52+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:52+08:00 24: sleep 1
++ 2026-11-07T21:23:53+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:53+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:53+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:53+08:00 24: sleep 1
++ 2026-11-07T21:23:54+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:54+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:54+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:54+08:00 24: sleep 1
++ 2026-11-07T21:23:55+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:55+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:55+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:55+08:00 24: sleep 1
++ 2026-11-07T21:23:56+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:56+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:56+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:56+08:00 24: sleep 1
++ 2026-11-07T21:23:57+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:57+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:57+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:57+08:00 24: sleep 1
++ 2026-11-07T21:23:58+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:58+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:58+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:58+08:00 24: sleep 1
++ 2026-11-07T21:23:59+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:23:59+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:23:59+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:23:59+08:00 24: sleep 1
++ 2026-11-07T21:24:00+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:00+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:00+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:00+08:00 24: sleep 1
++ 2026-11-07T21:24:01+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:01+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:01+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:01+08:00 24: sleep 1
++ 2026-11-07T21:24:02+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:02+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:02+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:02+08:00 24: sleep 1
++ 2026-11-07T21:24:03+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:03+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:03+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:03+08:00 24: sleep 1
++ 2026-11-07T21:24:04+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:04+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:05+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:05+08:00 24: sleep 1
++ 2026-11-07T21:24:06+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:06+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:06+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:06+08:00 24: sleep 1
++ 2026-11-07T21:24:07+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:07+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:07+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:07+08:00 24: sleep 1
++ 2026-11-07T21:24:08+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:08+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:08+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:08+08:00 24: sleep 1
++ 2026-11-07T21:24:09+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:09+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:09+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:09+08:00 24: sleep 1
++ 2026-11-07T21:24:10+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:10+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:10+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:10+08:00 24: sleep 1
++ 2026-11-07T21:24:11+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:11+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:11+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:11+08:00 24: sleep 1
++ 2026-11-07T21:24:12+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:12+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:12+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:12+08:00 24: sleep 1
++ 2026-11-07T21:24:13+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:13+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:13+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:13+08:00 24: sleep 1
++ 2026-11-07T21:24:14+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:14+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:14+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:14+08:00 24: sleep 1
++ 2026-11-07T21:24:15+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:15+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:15+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:15+08:00 24: sleep 1
++ 2026-11-07T21:24:16+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:16+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:16+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:16+08:00 24: sleep 1
++ 2026-11-07T21:24:17+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:17+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:17+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:17+08:00 24: sleep 1
++ 2026-11-07T21:24:18+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:18+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:18+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:18+08:00 24: sleep 1
++ 2026-11-07T21:24:19+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:19+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:19+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:19+08:00 24: sleep 1
++ 2026-11-07T21:24:20+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:20+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:20+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:20+08:00 24: sleep 1
++ 2026-11-07T21:24:21+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:21+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:21+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:21+08:00 24: sleep 1
++ 2026-11-07T21:24:22+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:22+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:22+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:22+08:00 24: sleep 1
++ 2026-11-07T21:24:23+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:23+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:23+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:23+08:00 24: sleep 1
++ 2026-11-07T21:24:24+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:24+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:24+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:24+08:00 24: sleep 1
++ 2026-11-07T21:24:25+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:25+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:25+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:25+08:00 24: sleep 1
++ 2026-11-07T21:24:26+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:26+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:26+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:26+08:00 24: sleep 1
++ 2026-11-07T21:24:27+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:27+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:27+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:27+08:00 24: sleep 1
++ 2026-11-07T21:24:28+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:28+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:28+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:28+08:00 24: sleep 1
++ 2026-11-07T21:24:29+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:29+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:29+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:29+08:00 24: sleep 1
++ 2026-11-07T21:24:30+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:30+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:30+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:30+08:00 24: sleep 1
++ 2026-11-07T21:24:31+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:31+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:31+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:31+08:00 24: sleep 1
++ 2026-11-07T21:24:32+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:32+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:32+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:32+08:00 24: sleep 1
++ 2026-11-07T21:24:33+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:33+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:33+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:33+08:00 24: sleep 1
++ 2026-11-07T21:24:34+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:34+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:34+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:34+08:00 24: sleep 1
++ 2026-11-07T21:24:35+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:35+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:35+08:00 24: for i in $(seq 1 150)
++ 2026-11-07T21:24:35+08:00 24: sleep 1
++ 2026-11-07T21:24:36+08:00 24: curl -sf http://127.0.0.1:8090/backends
++ 2026-11-07T21:24:36+08:00 24: python3 -c 'import json,sys;a=json.load(sys.stdin);sys.exit(0 if len(a)==3 and all(x["up"] for x in a) else 1)'
++ 2026-11-07T21:24:36+08:00 24: return
++ 2026-11-07T21:24:36+08:00 31: starthaproxy c3
++ 2026-11-07T21:24:36+08:00 25: HAPID=1925828
++ 2026-11-07T21:24:36+08:00 25: haproxy -db -f review/o5/haproxy.cfg
++ 2026-11-07T21:24:36+08:00 25: sleep 4
++ 2026-11-07T21:24:40+08:00 25: MONPID=1925855
++ 2026-11-07T21:24:40+08:00 25: python3 review/o5/monitor.py review/o5/c3-stats.jsonl
++ 2026-11-07T21:24:40+08:00 32: INJ=1925858
++ 2026-11-07T21:24:40+08:00 33: scripts/run3.sh o5-c3 -url http://127.0.0.1:18081/api/courses/1 -plan 167@240s
+== loadgen（结果写进 runs/o5-c3/）
+loadgen：GET http://127.0.0.1:18081/api/courses/1，1 个阶段共 4m0s，到达过程 poisson，超时 2s，GOMAXPROCS=1
+阶段 1/1：目标 167 请求/秒，已发出 40264，已成功 40261，在途 3，压测机 CPU 2%
+等待在途的 3 个请求结束（最多 2s）…
+step  target_rps   sent     ok  error_rate  mean_ms  p50_ms  p99_ms  max_ms  slo_good  lag_p99_ms  gen_cpu_pct  
+   1         167  40264  40264      0.0000     6.80    5.71   17.20   71.14    1.0000        1.08            2  
+ all              40264  40264      0.0000     6.80    5.71   17.20   71.14    1.0000        1.08            2  
+# o5-c3
+
+负载共 240 秒；时间都是负载开始后的秒数。
+
+## 缺口（出错，或 p99 > 200 ms 的秒）
+
+没有缺口。
+全程发出 40264 个请求，错误 0 个（0.00%），成功但超过阈值 0 个（0.00%）。
+
+## 实例
+
+实例·分钟（从创建算起，只计负载期间）：12.0；同时存在的实例最多 3 个。
+
+| 实例 | 版本 | 创建 | 启动 | 就绪 | 结束 | 拉镜像 s | 启动到就绪 s | 创建到就绪 s | 重启 |
+|---|---|---|---|---|---|---|---|---|---|
+| 127.0.0.1:8101 | v1 | -87.1 | -66.1 | -3.1 | - | 21.0 | 63.0 | 84.0 | 0 |
+| 127.0.0.1:8102 | v1 | -87.1 | -66.1 | -3.1 | - | 21.0 | 63.0 | 84.0 | 0 |
+| 127.0.0.1:8103 | v1 | -87.1 | -66.1 | -3.1 | - | 21.0 | 63.0 | 84.0 | 0 |
+
+## 注入
+
+| 时刻 | 注入 | 对象 | lbd 判定 | 判定用时 s | 恢复 | 恢复用时 s | 注入到判定之间的错误 |
+|---|---|---|---|---|---|---|---|
+| 60.7 | slow | 127.0.0.1:8102 | - | - | - | - | 0 |
+| 180.7 | restore | 127.0.0.1:8102 | - | - | - | - | - |
+
+完成：runs/o5-c3
++ 2026-11-07T21:28:42+08:00 33: wait 1925858
++ 2026-11-07T21:28:42+08:00 34: stophaproxy
++ 2026-11-07T21:28:42+08:00 21: '[' -n 1925855 ']'
++ 2026-11-07T21:28:42+08:00 21: kill -TERM 1925855
++ 2026-11-07T21:28:42+08:00 21: wait 1925855
++ 2026-11-07T21:28:42+08:00 21: MONPID=
++ 2026-11-07T21:28:42+08:00 21: '[' -n 1925828 ']'
++ 2026-11-07T21:28:42+08:00 21: kill 1925828
++ 2026-11-07T21:28:42+08:00 21: wait 1925828
++ 2026-11-07T21:28:42+08:00 21: true
++ 2026-11-07T21:28:42+08:00 21: HAPID=
++ 2026-11-07T21:28:42+08:00 34: cp review/o5/c3-stats.jsonl runs/o5-c3/
++ 2026-11-07T21:28:42+08:00 35: echo O5_COMPLETE
+O5_COMPLETE
++ 2026-11-07T21:28:42+08:00 1: cleanup
++ 2026-11-07T21:28:42+08:00 22: stophaproxy
++ 2026-11-07T21:28:42+08:00 21: '[' -n '' ']'
++ 2026-11-07T21:28:42+08:00 21: '[' -n '' ']'
++ 2026-11-07T21:28:42+08:00 22: stopscale
++ 2026-11-07T21:28:42+08:00 20: '[' -n 1924302 ']'
++ 2026-11-07T21:28:42+08:00 20: kill -TERM 1924302
++ 2026-11-07T21:28:42+08:00 20: wait 1924302
++ 2026-11-07T21:28:43+08:00 20: SCPID=
++ 2026-11-07T21:28:43+08:00 22: '[' -z 1920488 ']'
++ 2026-11-07T21:28:43+08:00 22: kill 1920488
++ 2026-11-07T21:28:43+08:00 22: chown -R sbse:sbse runs review/o5 data

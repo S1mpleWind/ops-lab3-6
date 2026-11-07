@@ -46,32 +46,34 @@ import (
 )
 
 type options struct {
-	Mode       string  `json:"mode"`
-	Replicas   int     `json:"replicas"`
-	Min        int     `json:"min"`
-	Max        int     `json:"max"`
-	Target     float64 `json:"target"`
-	Tolerance  float64 `json:"tolerance"`
-	Signal     string  `json:"signal"`
-	Sync       string  `json:"sync"`
-	DownWindow string  `json:"down_window"`
-	Schedule   string  `json:"schedule"`
-	Pull       string  `json:"pull"`
-	Quota      int     `json:"quota_percent"`
-	QuotaPer   string  `json:"quota_period"`
-	Memory     string  `json:"memory"`
-	CPUs       string  `json:"cpus"`
-	Restart    string  `json:"restart"`
-	Bin        string  `json:"bin"`
-	Args       string  `json:"args"`
-	Env        string  `json:"env"`
-	Version    string  `json:"version"`
-	BasePort   int     `json:"base_port"`
-	Data       string  `json:"data"`
-	LB         string  `json:"lb"`
-	Prom       string  `json:"prom"`
-	Admin      string  `json:"admin"`
-	Started    string  `json:"started"`
+	NodeSlots  int           `json:"node_slots"`
+	NodeDelay  time.Duration `json:"node_delay"`
+	Mode       string        `json:"mode"`
+	Replicas   int           `json:"replicas"`
+	Min        int           `json:"min"`
+	Max        int           `json:"max"`
+	Target     float64       `json:"target"`
+	Tolerance  float64       `json:"tolerance"`
+	Signal     string        `json:"signal"`
+	Sync       string        `json:"sync"`
+	DownWindow string        `json:"down_window"`
+	Schedule   string        `json:"schedule"`
+	Pull       string        `json:"pull"`
+	Quota      int           `json:"quota_percent"`
+	QuotaPer   string        `json:"quota_period"`
+	Memory     string        `json:"memory"`
+	CPUs       string        `json:"cpus"`
+	Restart    string        `json:"restart"`
+	Bin        string        `json:"bin"`
+	Args       string        `json:"args"`
+	Env        string        `json:"env"`
+	Version    string        `json:"version"`
+	BasePort   int           `json:"base_port"`
+	Data       string        `json:"data"`
+	LB         string        `json:"lb"`
+	Prom       string        `json:"prom"`
+	Admin      string        `json:"admin"`
+	Started    string        `json:"started"`
 
 	sync, downWindow, pull time.Duration
 	schedule               []schedEntry
@@ -149,6 +151,8 @@ func main() {
 	flag.StringVar(&o.LB, "lb", "http://127.0.0.1:8090", "lbd 的管理接口")
 	flag.StringVar(&o.Prom, "prom", "http://127.0.0.1:9090", "Prometheus 的地址")
 	flag.StringVar(&o.Admin, "admin", "127.0.0.1:8091", "scaler 自己的管理接口")
+	flag.IntVar(&o.NodeSlots, "node-slots", 0, "O2: existing-node slots; 0 disables node wait")
+	flag.DurationVar(&o.NodeDelay, "node-delay", 240*time.Second, "O2: extra wait for instances beyond existing-node slots")
 	flag.Parse()
 	o.Sync, o.DownWindow, o.Pull = o.sync.String(), o.downWindow.String(), o.pull.String()
 	o.Started = time.Now().Format(time.RFC3339)
@@ -181,6 +185,9 @@ func main() {
 }
 
 func (o *options) check() error {
+	if o.NodeSlots < 0 || o.NodeDelay < 0 {
+		return errors.New("node-slots and node-delay must be nonnegative")
+	}
 	switch o.Mode {
 	case "fixed":
 		if o.Replicas < 1 {
@@ -520,6 +527,11 @@ func (s *scaler) create(version string, assumeUp bool, why string) *instance {
 	now := time.Now()
 	in := &instance{port: port, addr: "127.0.0.1:" + strconv.Itoa(port), unit: fmt.Sprintf("lab3-inst-%d", port),
 		version: version, state: stPulling, created: now, pullUntil: now.Add(s.opt.pull), assumeUp: assumeUp}
+	// O2: model unavailable node capacity before image pulling; count reserved slots too.
+	if delay := nodeWait(s.opt.NodeSlots, len(s.insts), s.opt.NodeDelay); delay > 0 {
+		in.pullUntil = in.pullUntil.Add(delay)
+		why += fmt.Sprintf("; node capacity wait %s", delay)
+	}
 	s.insts = append(s.insts, in)
 	s.logInst(in, "created", why)
 	return in
@@ -947,4 +959,12 @@ func (l *csvLog) write(fields ...string) {
 	defer l.mu.Unlock()
 	l.w.Write(fields)
 	l.w.Flush()
+}
+
+// nodeWait keeps the original fast path when slots is zero or capacity remains.
+func nodeWait(slots, reserved int, delay time.Duration) time.Duration {
+	if slots > 0 && reserved >= slots {
+		return delay
+	}
+	return 0
 }

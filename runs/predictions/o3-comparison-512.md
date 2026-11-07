@@ -1,0 +1,2 @@
+# O3 comparison prediction before fixed/reactive runs
+Write calibration review/o3-capacity.json, plan 171@120s,171~1710@30s,1710@300s,1710~171@60s,171@120s. CPU-based reactive2..4 may stay at2 because latency is disk wait, not high CPU; QPS-based target 426.50999999999993 can request4 but cannot create independent disks. Four fixed writers may improve overlapping fsync yet total TPS should eventually plateau; evaluate queue depth and await, not CPU alone. Identical write payload, sync each, CPU25% and memory512MiB per instance, and shared disk throughout.

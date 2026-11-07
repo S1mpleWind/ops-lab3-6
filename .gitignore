@@ -1,3 +1,19 @@
 bin/
 tools/
 data/
+# Reproducible optional runtimes are backed up separately, not source-controlled.
+/review/o4/enrolld-image.tar
+/review/o4/launcher
+/review/downloads/
+/review/o7/python-runtime.tar.gz
+/review/o7/uv.tar.gz
+/review/o7/issuescope-source.tar.gz
+/review/o7/wheels.tar
+/review/o7/wheels/
+/supplements/issuescope/.venv/
+/supplements/issuescope/**/__pycache__/
+/supplements/issuescope/**/.pytest_cache/
+/supplements/issuescope/**/*.pyc
+/supplements/issuescope/.env
+
+/review/*.pid

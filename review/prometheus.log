@@ -19,3 +19,89 @@ time=2026-11-06T17:30:39.823+08:00 level=INFO source=main.go:1100 msg="TSDB rete
 time=2026-11-06T17:30:39.824+08:00 level=INFO source=main.go:1723 msg="Completed loading of configuration file" db_storage=43.178µs remote_storage=1.369µs web_handler=317ns query_engine=523ns scrape=177.309µs scrape_sd=86.598µs notify=1.049µs notify_sd=793ns rules=1.553µs tracing=492.175µs filename=deploy/prometheus.yml totalDuration=1.112021ms
 time=2026-11-06T17:30:39.824+08:00 level=INFO source=main.go:1447 msg="Server is ready to receive web requests."
 time=2026-11-06T17:30:39.824+08:00 level=INFO source=manager.go:211 msg="Starting rule manager..." component="rule manager"
+time=2026-11-06T20:30:45.721+08:00 level=INFO source=compact.go:590 msg="write block started" component=tsdb mint=1793957445424 maxt=1793959200000 ulid=01M6RDE2YS9147ZGPXP1RD11RC
+time=2026-11-06T20:30:45.949+08:00 level=INFO source=compact.go:627 msg="write block completed" component=tsdb mint=1793957445424 maxt=1793959200000 ulid=01M6RDE2YS9147ZGPXP1RD11RC duration=228.856072ms ooo=false
+time=2026-11-06T20:30:45.949+08:00 level=INFO source=head.go:1519 msg="Head GC started" component=tsdb caller=truncateMemory
+time=2026-11-06T20:30:45.951+08:00 level=INFO source=head.go:1523 msg="Head GC completed" component=tsdb caller=truncateMemory duration=1.876845ms
+time=2026-11-06T21:00:00.425+08:00 level=INFO source=compact.go:590 msg="write block started" component=tsdb mint=1793959200140 maxt=1793966400000 ulid=01M6RF3MH9C8CGTQ472WK8ED0R
+time=2026-11-06T21:00:00.641+08:00 level=INFO source=compact.go:627 msg="write block completed" component=tsdb mint=1793959200140 maxt=1793966400000 ulid=01M6RF3MH9C8CGTQ472WK8ED0R duration=216.034269ms ooo=false
+time=2026-11-06T21:00:00.641+08:00 level=INFO source=head.go:1519 msg="Head GC started" component=tsdb caller=truncateMemory
+time=2026-11-06T21:00:00.644+08:00 level=INFO source=head.go:1523 msg="Head GC completed" component=tsdb caller=truncateMemory duration=2.613073ms
+time=2026-11-06T23:00:00.424+08:00 level=INFO source=compact.go:590 msg="write block started" component=tsdb mint=1793966400140 maxt=1793973600000 ulid=01M6RNZBS8HAXZQ2YDS1DRRVM0
+time=2026-11-06T23:00:00.620+08:00 level=INFO source=compact.go:627 msg="write block completed" component=tsdb mint=1793966400140 maxt=1793973600000 ulid=01M6RNZBS8HAXZQ2YDS1DRRVM0 duration=195.766373ms ooo=false
+time=2026-11-06T23:00:00.620+08:00 level=INFO source=head.go:1519 msg="Head GC started" component=tsdb caller=truncateMemory
+time=2026-11-06T23:00:00.624+08:00 level=INFO source=head.go:1523 msg="Head GC completed" component=tsdb caller=truncateMemory duration=3.72045ms
+time=2026-11-07T01:00:00.719+08:00 level=INFO source=compact.go:590 msg="write block started" component=tsdb mint=1793973600424 maxt=1793980800000 ulid=01M6RWV3AFS3VTVAT3VS28TW43
+time=2026-11-07T01:00:00.897+08:00 level=INFO source=compact.go:627 msg="write block completed" component=tsdb mint=1793973600424 maxt=1793980800000 ulid=01M6RWV3AFS3VTVAT3VS28TW43 duration=177.925389ms ooo=false
+time=2026-11-07T01:00:00.898+08:00 level=INFO source=head.go:1519 msg="Head GC started" component=tsdb caller=truncateMemory
+time=2026-11-07T01:00:00.899+08:00 level=INFO source=head.go:1523 msg="Head GC completed" component=tsdb caller=truncateMemory duration=1.566462ms
+time=2026-11-07T01:00:00.901+08:00 level=INFO source=checkpoint.go:116 msg="Creating checkpoint" component=tsdb from_segment=0 to_segment=1 mint=1793980800000
+time=2026-11-07T01:00:00.994+08:00 level=INFO source=head.go:1484 msg="WAL checkpoint complete" component=tsdb first=0 last=1 duration=93.999497ms
+time=2026-11-07T01:00:01.339+08:00 level=INFO source=compact.go:562 msg="compact blocks" component=tsdb count=2 mint=1793957445424 maxt=1793966400000 ulid=01M6RWV3K2HKAHHEZE12AT95T7 sources="[01M6RDE2YS9147ZGPXP1RD11RC 01M6RF3MH9C8CGTQ472WK8ED0R]" duration=344.940282ms
+time=2026-11-07T01:00:01.339+08:00 level=INFO source=db.go:2130 msg="Deleting obsolete block" component=tsdb block=01M6RDE2YS9147ZGPXP1RD11RC
+time=2026-11-07T01:00:01.340+08:00 level=INFO source=db.go:2130 msg="Deleting obsolete block" component=tsdb block=01M6RF3MH9C8CGTQ472WK8ED0R
+time=2026-11-07T03:00:00.720+08:00 level=INFO source=compact.go:590 msg="write block started" component=tsdb mint=1793980800424 maxt=1793988000000 ulid=01M6S3PTJG28629QSEWAVBEGZ5
+time=2026-11-07T03:00:00.905+08:00 level=INFO source=compact.go:627 msg="write block completed" component=tsdb mint=1793980800424 maxt=1793988000000 ulid=01M6S3PTJG28629QSEWAVBEGZ5 duration=184.945351ms ooo=false
+time=2026-11-07T03:00:00.905+08:00 level=INFO source=head.go:1519 msg="Head GC started" component=tsdb caller=truncateMemory
+time=2026-11-07T03:00:00.907+08:00 level=INFO source=head.go:1523 msg="Head GC completed" component=tsdb caller=truncateMemory duration=1.677193ms
+time=2026-11-07T05:00:00.720+08:00 level=INFO source=compact.go:590 msg="write block started" component=tsdb mint=1793988000424 maxt=1793995200000 ulid=01M6SAJHTG05HZG3QDBGV5AZGV
+time=2026-11-07T05:00:00.891+08:00 level=INFO source=compact.go:627 msg="write block completed" component=tsdb mint=1793988000424 maxt=1793995200000 ulid=01M6SAJHTG05HZG3QDBGV5AZGV duration=171.452092ms ooo=false
+time=2026-11-07T05:00:00.891+08:00 level=INFO source=head.go:1519 msg="Head GC started" component=tsdb caller=truncateMemory
+time=2026-11-07T05:00:00.893+08:00 level=INFO source=head.go:1523 msg="Head GC completed" component=tsdb caller=truncateMemory duration=1.684543ms
+time=2026-11-07T05:00:00.893+08:00 level=INFO source=checkpoint.go:116 msg="Creating checkpoint" component=tsdb from_segment=2 to_segment=3 mint=1793995200000
+time=2026-11-07T05:00:00.938+08:00 level=INFO source=head.go:1484 msg="WAL checkpoint complete" component=tsdb first=2 last=3 duration=45.112594ms
+time=2026-11-07T07:00:00.719+08:00 level=INFO source=compact.go:590 msg="write block started" component=tsdb mint=1793995200424 maxt=1794002400000 ulid=01M6SHE92FX1DSHD91Y3WG2J6F
+time=2026-11-07T07:00:00.893+08:00 level=INFO source=compact.go:627 msg="write block completed" component=tsdb mint=1793995200424 maxt=1794002400000 ulid=01M6SHE92FX1DSHD91Y3WG2J6F duration=173.393141ms ooo=false
+time=2026-11-07T07:00:00.893+08:00 level=INFO source=head.go:1519 msg="Head GC started" component=tsdb caller=truncateMemory
+time=2026-11-07T07:00:00.895+08:00 level=INFO source=head.go:1523 msg="Head GC completed" component=tsdb caller=truncateMemory duration=1.609279ms
+time=2026-11-07T07:00:01.151+08:00 level=INFO source=compact.go:562 msg="compact blocks" component=tsdb count=3 mint=1793966400140 maxt=1793988000000 ulid=01M6SHE97ZR1G1S96FS6YHXCB8 sources="[01M6RNZBS8HAXZQ2YDS1DRRVM0 01M6RWV3AFS3VTVAT3VS28TW43 01M6S3PTJG28629QSEWAVBEGZ5]" duration=255.4332ms
+time=2026-11-07T07:00:01.151+08:00 level=INFO source=db.go:2130 msg="Deleting obsolete block" component=tsdb block=01M6S3PTJG28629QSEWAVBEGZ5
+time=2026-11-07T07:00:01.152+08:00 level=INFO source=db.go:2130 msg="Deleting obsolete block" component=tsdb block=01M6RNZBS8HAXZQ2YDS1DRRVM0
+time=2026-11-07T07:00:01.152+08:00 level=INFO source=db.go:2130 msg="Deleting obsolete block" component=tsdb block=01M6RWV3AFS3VTVAT3VS28TW43
+time=2026-11-07T07:00:01.536+08:00 level=INFO source=compact.go:562 msg="compact blocks" component=tsdb count=2 mint=1793957445424 maxt=1793988000000 ulid=01M6SHE9G0S23JRPWAGBM7ZBYZ sources="[01M6RWV3K2HKAHHEZE12AT95T7 01M6SHE97ZR1G1S96FS6YHXCB8]" duration=383.209808ms
+time=2026-11-07T07:00:01.537+08:00 level=INFO source=db.go:2130 msg="Deleting obsolete block" component=tsdb block=01M6RWV3K2HKAHHEZE12AT95T7
+time=2026-11-07T07:00:01.538+08:00 level=INFO source=db.go:2130 msg="Deleting obsolete block" component=tsdb block=01M6SHE97ZR1G1S96FS6YHXCB8
+time=2026-11-07T09:00:00.720+08:00 level=INFO source=compact.go:590 msg="write block started" component=tsdb mint=1794002400424 maxt=1794009600000 ulid=01M6SRA0AGN8E17YCB70057NQZ
+time=2026-11-07T09:00:00.888+08:00 level=INFO source=compact.go:627 msg="write block completed" component=tsdb mint=1794002400424 maxt=1794009600000 ulid=01M6SRA0AGN8E17YCB70057NQZ duration=168.210786ms ooo=false
+time=2026-11-07T09:00:00.888+08:00 level=INFO source=head.go:1519 msg="Head GC started" component=tsdb caller=truncateMemory
+time=2026-11-07T09:00:00.890+08:00 level=INFO source=head.go:1523 msg="Head GC completed" component=tsdb caller=truncateMemory duration=1.706239ms
+time=2026-11-07T09:00:00.890+08:00 level=INFO source=checkpoint.go:116 msg="Creating checkpoint" component=tsdb from_segment=4 to_segment=5 mint=1794009600000
+time=2026-11-07T09:00:00.936+08:00 level=INFO source=head.go:1484 msg="WAL checkpoint complete" component=tsdb first=4 last=5 duration=45.463288ms
+time=2026-11-07T11:00:00.719+08:00 level=INFO source=compact.go:590 msg="write block started" component=tsdb mint=1794009600424 maxt=1794016800000 ulid=01M6SZ5QJF30X8SGBA2B3KVXFT
+time=2026-11-07T11:00:00.890+08:00 level=INFO source=compact.go:627 msg="write block completed" component=tsdb mint=1794009600424 maxt=1794016800000 ulid=01M6SZ5QJF30X8SGBA2B3KVXFT duration=170.207089ms ooo=false
+time=2026-11-07T11:00:00.890+08:00 level=INFO source=head.go:1519 msg="Head GC started" component=tsdb caller=truncateMemory
+time=2026-11-07T11:00:00.892+08:00 level=INFO source=head.go:1523 msg="Head GC completed" component=tsdb caller=truncateMemory duration=1.623031ms
+time=2026-11-07T13:00:00.719+08:00 level=INFO source=compact.go:590 msg="write block started" component=tsdb mint=1794016800424 maxt=1794024000000 ulid=01M6T61ETFJQ3BR5J90DBTZZ64
+time=2026-11-07T13:00:00.888+08:00 level=INFO source=compact.go:627 msg="write block completed" component=tsdb mint=1794016800424 maxt=1794024000000 ulid=01M6T61ETFJQ3BR5J90DBTZZ64 duration=168.295449ms ooo=false
+time=2026-11-07T13:00:00.888+08:00 level=INFO source=head.go:1519 msg="Head GC started" component=tsdb caller=truncateMemory
+time=2026-11-07T13:00:00.890+08:00 level=INFO source=head.go:1523 msg="Head GC completed" component=tsdb caller=truncateMemory duration=1.5448ms
+time=2026-11-07T13:00:00.890+08:00 level=INFO source=checkpoint.go:116 msg="Creating checkpoint" component=tsdb from_segment=6 to_segment=7 mint=1794024000000
+time=2026-11-07T13:00:00.935+08:00 level=INFO source=head.go:1484 msg="WAL checkpoint complete" component=tsdb first=6 last=7 duration=44.579049ms
+time=2026-11-07T13:00:01.199+08:00 level=INFO source=compact.go:562 msg="compact blocks" component=tsdb count=3 mint=1793988000424 maxt=1794009600000 ulid=01M6T61F17R4R09HHK574HSN7J sources="[01M6SAJHTG05HZG3QDBGV5AZGV 01M6SHE92FX1DSHD91Y3WG2J6F 01M6SRA0AGN8E17YCB70057NQZ]" duration=263.90143ms
+time=2026-11-07T13:00:01.199+08:00 level=INFO source=db.go:2130 msg="Deleting obsolete block" component=tsdb block=01M6SRA0AGN8E17YCB70057NQZ
+time=2026-11-07T13:00:01.200+08:00 level=INFO source=db.go:2130 msg="Deleting obsolete block" component=tsdb block=01M6SAJHTG05HZG3QDBGV5AZGV
+time=2026-11-07T13:00:01.200+08:00 level=INFO source=db.go:2130 msg="Deleting obsolete block" component=tsdb block=01M6SHE92FX1DSHD91Y3WG2J6F
+time=2026-11-07T15:00:00.719+08:00 level=INFO source=compact.go:590 msg="write block started" component=tsdb mint=1794024000424 maxt=1794031200000 ulid=01M6TCX62F94YWTDZWY4HQXMNZ
+time=2026-11-07T15:00:00.888+08:00 level=INFO source=compact.go:627 msg="write block completed" component=tsdb mint=1794024000424 maxt=1794031200000 ulid=01M6TCX62F94YWTDZWY4HQXMNZ duration=169.021212ms ooo=false
+time=2026-11-07T15:00:00.889+08:00 level=INFO source=head.go:1519 msg="Head GC started" component=tsdb caller=truncateMemory
+time=2026-11-07T15:00:00.893+08:00 level=INFO source=head.go:1523 msg="Head GC completed" component=tsdb caller=truncateMemory duration=3.940499ms
+time=2026-11-07T17:00:00.720+08:00 level=INFO source=compact.go:590 msg="write block started" component=tsdb mint=1794031200424 maxt=1794038400000 ulid=01M6TKRXAG6Y20K4NZ9S95WZX7
+time=2026-11-07T17:00:00.895+08:00 level=INFO source=compact.go:627 msg="write block completed" component=tsdb mint=1794031200424 maxt=1794038400000 ulid=01M6TKRXAG6Y20K4NZ9S95WZX7 duration=174.92092ms ooo=false
+time=2026-11-07T17:00:00.895+08:00 level=INFO source=head.go:1519 msg="Head GC started" component=tsdb caller=truncateMemory
+time=2026-11-07T17:00:00.898+08:00 level=INFO source=head.go:1523 msg="Head GC completed" component=tsdb caller=truncateMemory duration=3.383792ms
+time=2026-11-07T17:00:00.899+08:00 level=INFO source=checkpoint.go:116 msg="Creating checkpoint" component=tsdb from_segment=8 to_segment=9 mint=1794038400000
+time=2026-11-07T17:00:00.951+08:00 level=INFO source=head.go:1484 msg="WAL checkpoint complete" component=tsdb first=8 last=9 duration=52.482389ms
+time=2026-11-07T19:00:00.719+08:00 level=INFO source=compact.go:590 msg="write block started" component=tsdb mint=1794038400424 maxt=1794045600000 ulid=01M6TTMMJFWV536VYNJKH843J9
+time=2026-11-07T19:00:00.898+08:00 level=INFO source=compact.go:627 msg="write block completed" component=tsdb mint=1794038400424 maxt=1794045600000 ulid=01M6TTMMJFWV536VYNJKH843J9 duration=178.246626ms ooo=false
+time=2026-11-07T19:00:00.898+08:00 level=INFO source=head.go:1519 msg="Head GC started" component=tsdb caller=truncateMemory
+time=2026-11-07T19:00:00.900+08:00 level=INFO source=head.go:1523 msg="Head GC completed" component=tsdb caller=truncateMemory duration=1.583237ms
+time=2026-11-07T19:00:01.131+08:00 level=INFO source=compact.go:562 msg="compact blocks" component=tsdb count=3 mint=1794009600424 maxt=1794031200000 ulid=01M6TTMMR4T56GWR02J4HKSP29 sources="[01M6SZ5QJF30X8SGBA2B3KVXFT 01M6T61ETFJQ3BR5J90DBTZZ64 01M6TCX62F94YWTDZWY4HQXMNZ]" duration=230.495265ms
+time=2026-11-07T19:00:01.131+08:00 level=INFO source=db.go:2130 msg="Deleting obsolete block" component=tsdb block=01M6SZ5QJF30X8SGBA2B3KVXFT
+time=2026-11-07T19:00:01.132+08:00 level=INFO source=db.go:2130 msg="Deleting obsolete block" component=tsdb block=01M6TCX62F94YWTDZWY4HQXMNZ
+time=2026-11-07T19:00:01.133+08:00 level=INFO source=db.go:2130 msg="Deleting obsolete block" component=tsdb block=01M6T61ETFJQ3BR5J90DBTZZ64
+time=2026-11-07T21:00:00.719+08:00 level=INFO source=compact.go:590 msg="write block started" component=tsdb mint=1794045600424 maxt=1794052800000 ulid=01M6V1GBTF90103M7MBXEEVG5A
+time=2026-11-07T21:00:00.903+08:00 level=INFO source=compact.go:627 msg="write block completed" component=tsdb mint=1794045600424 maxt=1794052800000 ulid=01M6V1GBTF90103M7MBXEEVG5A duration=184.001753ms ooo=false
+time=2026-11-07T21:00:00.904+08:00 level=INFO source=head.go:1519 msg="Head GC started" component=tsdb caller=truncateMemory
+time=2026-11-07T21:00:00.905+08:00 level=INFO source=head.go:1523 msg="Head GC completed" component=tsdb caller=truncateMemory duration=1.663722ms
+time=2026-11-07T21:00:00.906+08:00 level=INFO source=checkpoint.go:116 msg="Creating checkpoint" component=tsdb from_segment=10 to_segment=11 mint=1794052800000
+time=2026-11-07T21:00:00.946+08:00 level=INFO source=head.go:1484 msg="WAL checkpoint complete" component=tsdb first=10 last=11 duration=40.013522ms

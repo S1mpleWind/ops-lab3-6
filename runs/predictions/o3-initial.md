@@ -1,0 +1,2 @@
+# O3 initial prediction before write calibration
+All instances sync each request to separate log files on one shared virtual disk. CPU may remain low while fsync queues. More instances cannot multiply the disk's physical capacity, but independent writers can overlap I/O and improve throughput until a shared device or CPU ceiling. CPU-triggered reactive scaling may fail to respond to disk-limited delays. Arrival-based scaling may add instances but cannot guarantee proportional TPS. Calibrate the write path separately; do not reuse read CPU capacity.

@@ -1,0 +1,5 @@
+Using Python 3.12.16 environment at: supplements/issuescope/.venv
+Resolved 49 packages in 3ms
+Prepared 1 package in 1ms
+Installed 1 package in 0.46ms
+ + pytest-asyncio==1.4.1.post1

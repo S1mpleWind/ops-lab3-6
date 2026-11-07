@@ -1,0 +1,57 @@
+2026/11/07 21:02:10 lbd 监听 127.0.0.1:18080（管理接口 127.0.0.1:8090）；rr；健康检查 /readyz 每 1s，超时 500ms，fall 3、rise 2；被动摘除 false；事件写入 data/o4/lbd-events.csv
+2026/11/07 21:02:13 10.43.9.115:8081 added init=down
+2026/11/07 21:02:15 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:04:48 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:04:51 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:04:54 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:04:56 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:05:00 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:05:03 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:05:07 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:05:09 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:05:12 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:05:14 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:05:17 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:05:19 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:05:22 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:05:25 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:05:31 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:05:35 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:05:39 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:05:43 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:05:46 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:05:48 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:05:51 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:05:54 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:05:57 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:05:59 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:06:02 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:06:05 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:06:09 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:06:12 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:06:16 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:06:19 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:06:22 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:06:25 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:06:28 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:06:30 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:06:36 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": dial tcp 10.43.9.115:8081: connect: connection refused
+2026/11/07 21:06:38 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:06:41 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:06:43 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:06:46 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:06:48 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:06:51 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:06:55 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:06:58 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:07:00 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:07:03 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:07:06 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:07:09 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:07:11 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:07:53 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:07:55 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:08:15 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:08:17 10.43.9.115:8081 up 连续成功 2 次
+2026/11/07 21:08:20 10.43.9.115:8081 down 连续失败 3 次：Get "http://10.43.9.115:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/11/07 21:08:22 10.43.9.115:8081 up 连续成功 2 次

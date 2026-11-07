@@ -1,0 +1,1 @@
+{"category":"bug","confidence":0.95,"reason":"Matched 3 signal(s) for bug.","suggested_action":"Ask for reproduction details if needed, then locate impacted modules and create a fix plan.","signals":["bug:crash","bug:bug"],"auto_reply_draft":null}

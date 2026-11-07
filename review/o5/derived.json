@@ -1,0 +1,90 @@
+{
+  "o5-c1": {
+    "source": "runs/o5-c1/c1-stats.jsonl",
+    "marks": [
+      {
+        "unix_ms": "1794057609570",
+        "time": "21:20:09.570",
+        "action": "kill",
+        "target": "127.0.0.1:8102"
+      },
+      {
+        "unix_ms": "1794057709582",
+        "time": "21:21:49.583",
+        "action": "pause",
+        "target": "127.0.0.1:8103"
+      },
+      {
+        "unix_ms": "1794057729591",
+        "time": "21:22:09.591",
+        "action": "resume",
+        "target": "127.0.0.1:8103"
+      }
+    ],
+    "observations": [
+      {
+        "action": "kill",
+        "target": "inst8102",
+        "injection_unix": 1794057609.57,
+        "search_until_unix": 1794057709.582,
+        "down_observed": true,
+        "first_down_unix": 1794057612.646692,
+        "observed_delay_seconds": 3.08,
+        "previous_sample_unix": 1794057611.6455824
+      },
+      {
+        "action": "pause",
+        "target": "inst8103",
+        "injection_unix": 1794057709.582,
+        "search_until_unix": 1794057729.591,
+        "down_observed": true,
+        "first_down_unix": 1794057714.7567377,
+        "observed_delay_seconds": 5.17,
+        "previous_sample_unix": 1794057713.7553952
+      }
+    ]
+  },
+  "o5-c3": {
+    "source": "runs/o5-c3/c3-stats.jsonl",
+    "marks": [
+      {
+        "unix_ms": "1794057940690",
+        "time": "21:25:40.690",
+        "action": "slow",
+        "target": "127.0.0.1:8102"
+      },
+      {
+        "unix_ms": "1794058060701",
+        "time": "21:27:40.702",
+        "action": "restore",
+        "target": "127.0.0.1:8102"
+      }
+    ],
+    "observations": [
+      {
+        "action": "slow",
+        "target": "inst8102",
+        "injection_unix": 1794057940.69,
+        "search_until_unix": 1794058060.701,
+        "down_observed": false
+      }
+    ],
+    "ttime_ms_70_170": {
+      "inst8101": {
+        "median": 41.5,
+        "maximum": 51.0,
+        "samples": 100
+      },
+      "inst8102": {
+        "median": 42.0,
+        "maximum": 57.0,
+        "samples": 100
+      },
+      "inst8103": {
+        "median": 41.0,
+        "maximum": 53.0,
+        "samples": 100
+      }
+    }
+  }
+}

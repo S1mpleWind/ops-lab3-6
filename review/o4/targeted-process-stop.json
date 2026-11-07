@@ -1,0 +1,188 @@
+{
+  "roots": {
+    "1905750": {
+      "ppid": 1,
+      "start": "198447942",
+      "exe": "/var/lib/rancher/k3s/data/342d21a06834327c49d125902586b5c58038e4decca01ba829aa819ce4d1b586/bin/containerd-shim-runc-v2",
+      "cmd": "/var/lib/rancher/k3s/data/342d21a06834327c49d125902586b5c58038e4decca01ba829aa819ce4d1b586/bin/containerd-shim-runc-v2 -namespace k8s.io -id d4aa2621d580b01eaeac44ae899defd4cfd4581cdcdbadfd1888ff394ba20dbb -address /run/k3s/containerd/containerd.sock"
+    },
+    "1905751": {
+      "ppid": 1,
+      "start": "198447942",
+      "exe": "/var/lib/rancher/k3s/data/342d21a06834327c49d125902586b5c58038e4decca01ba829aa819ce4d1b586/bin/containerd-shim-runc-v2",
+      "cmd": "/var/lib/rancher/k3s/data/342d21a06834327c49d125902586b5c58038e4decca01ba829aa819ce4d1b586/bin/containerd-shim-runc-v2 -namespace k8s.io -id 778f422b40bcd175cea51dbd5d46142bcdd62cf22d3bf62f4b324bb2b8340413 -address /run/k3s/containerd/containerd.sock"
+    },
+    "1906637": {
+      "ppid": 1,
+      "start": "198448665",
+      "exe": "/var/lib/rancher/k3s/data/342d21a06834327c49d125902586b5c58038e4decca01ba829aa819ce4d1b586/bin/containerd-shim-runc-v2",
+      "cmd": "/var/lib/rancher/k3s/data/342d21a06834327c49d125902586b5c58038e4decca01ba829aa819ce4d1b586/bin/containerd-shim-runc-v2 -namespace k8s.io -id 10d7c8278447f0497375e02e8894982b0a10338946c53d44a0c4a3047137b024 -address /run/k3s/containerd/containerd.sock"
+    },
+    "1906728": {
+      "ppid": 1,
+      "start": "198448676",
+      "exe": "/var/lib/rancher/k3s/data/342d21a06834327c49d125902586b5c58038e4decca01ba829aa819ce4d1b586/bin/containerd-shim-runc-v2",
+      "cmd": "/var/lib/rancher/k3s/data/342d21a06834327c49d125902586b5c58038e4decca01ba829aa819ce4d1b586/bin/containerd-shim-runc-v2 -namespace k8s.io -id 86fa0e8e2e80e4d2287615e5cefbff0f6d24c977fb0e755dd099a1f6b2bbd4e5 -address /run/k3s/containerd/containerd.sock"
+    },
+    "1911092": {
+      "ppid": 1,
+      "start": "198478629",
+      "exe": "/var/lib/rancher/k3s/data/342d21a06834327c49d125902586b5c58038e4decca01ba829aa819ce4d1b586/bin/containerd-shim-runc-v2",
+      "cmd": "/var/lib/rancher/k3s/data/342d21a06834327c49d125902586b5c58038e4decca01ba829aa819ce4d1b586/bin/containerd-shim-runc-v2 -namespace k8s.io -id bf7ee6a21eda3c34737bccf45ebae7c2e0b46f6a3402ae2530a62177ffffd219 -address /run/k3s/containerd/containerd.sock"
+    },
+    "1912713": {
+      "ppid": 1,
+      "start": "198487635",
+      "exe": "/var/lib/rancher/k3s/data/342d21a06834327c49d125902586b5c58038e4decca01ba829aa819ce4d1b586/bin/containerd-shim-runc-v2",
+      "cmd": "/var/lib/rancher/k3s/data/342d21a06834327c49d125902586b5c58038e4decca01ba829aa819ce4d1b586/bin/containerd-shim-runc-v2 -namespace k8s.io -id 7157e202417dde22f4a6751a772a92d17fb81d0bb03ba01d7702c3ad4a1c9827 -address /run/k3s/containerd/containerd.sock"
+    }
+  },
+  "descendants": {
+    "1912740": {
+      "ppid": 1912713,
+      "start": "198487638",
+      "exe": "/pause",
+      "cmd": "/pause"
+    },
+    "1905828": {
+      "ppid": 1905751,
+      "start": "198447949",
+      "exe": "/pause",
+      "cmd": "/pause"
+    },
+    "1906662": {
+      "ppid": 1906637,
+      "start": "198448667",
+      "exe": "/pause",
+      "cmd": "/pause"
+    },
+    "1906183": {
+      "ppid": 1905751,
+      "start": "198448212",
+      "exe": "/coredns",
+      "cmd": "/coredns -conf /etc/coredns/Corefile"
+    },
+    "1911144": {
+      "ppid": 1911092,
+      "start": "198478646",
+      "exe": "/enrolld",
+      "cmd": "/enrolld -addr 0.0.0.0:8081 -data /data -warmup 60s -work 1000000"
+    },
+    "1911118": {
+      "ppid": 1911092,
+      "start": "198478631",
+      "exe": "/pause",
+      "cmd": "/pause"
+    },
+    "1906163": {
+      "ppid": 1905750,
+      "start": "198448210",
+      "exe": "/metrics-server",
+      "cmd": "/metrics-server --cert-dir=/tmp --secure-port=10250 --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname --kubelet-use-node-status-port --metric-resolution=15s --tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305"
+    },
+    "1906772": {
+      "ppid": 1906728,
+      "start": "198448679",
+      "exe": "/pause",
+      "cmd": "/pause"
+    },
+    "1906842": {
+      "ppid": 1906728,
+      "start": "198448689",
+      "exe": "/enrolld",
+      "cmd": "/enrolld -addr 0.0.0.0:8081 -data /data -warmup 60s -work 1000000"
+    },
+    "1905820": {
+      "ppid": 1905750,
+      "start": "198447948",
+      "exe": "/pause",
+      "cmd": "/pause"
+    },
+    "1912766": {
+      "ppid": 1912713,
+      "start": "198487647",
+      "exe": "/enrolld",
+      "cmd": "/enrolld -addr 0.0.0.0:8081 -data /data -warmup 60s -work 1000000"
+    },
+    "1906751": {
+      "ppid": 1906637,
+      "start": "198448677",
+      "exe": "/enrolld",
+      "cmd": "/enrolld -addr 0.0.0.0:8081 -data /data -warmup 60s -work 1000000"
+    }
+  },
+  "actions": [
+    {
+      "pid": 1912740,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 1905828,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 1906662,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 1906183,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 1911144,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 1911118,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 1906163,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 1906772,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 1906842,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 1905820,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 1912766,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 1906751,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 1905750,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 1905751,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 1906637,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 1906728,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 1911092,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 1912713,
+      "signal": "SIGTERM"
+    }
+  ]
+}
