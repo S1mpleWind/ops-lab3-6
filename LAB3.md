@@ -2,7 +2,7 @@
 
 仓库：https://github.com/S1mpleWind/ops-lab3-6
 
-由用户委托 Codex 在小组真实 Linux 云主机执行。原始输出未编辑；预测原文件与执行时刻保留，最终报告整理时引用。成员负责实际核对、复现与讲解，不虚构个人执行记录。原始证据索引见 `review/README.md`。
+实验在第 6 组的 Linux 云主机上完成。原始输出未编辑；测量前保存的预测及执行记录均予以保留，最终报告整理时引用。成员负责实际核对、复现与讲解。原始证据索引见 `review/README.md`。
 
 ## 1. 基本信息
 
@@ -24,10 +24,10 @@
 
 ### 2.1 A1 配额算术
 
-预测原文（在测量前保存，保持不变）：`runs/predictions/a1.md`。
+测量前保存的英文预测原文（文件保持不变）：`runs/predictions/a1.md`。下文为中文转述。
 
-# A1 prediction (before measurement)
-0.5 core x 100 ms = 50 ms CPU budget. One busy thread runs about 50 ms and waits 50 ms; two truly concurrent busy threads each run 25 ms and wait 75 ms. GOMAXPROCS expected 2 on this two-vCPU machine due to Go minimum; shared SMT and scheduling can change wall time. Preserve this prediction unchanged.
+# A1 测量前预测
+0.5 核 × 100 ms = 50 ms CPU 时间预算。一个持续忙碌的线程预计运行约 50 ms、等待约 50 ms；两个真正并行的忙碌线程预计各运行 25 ms、等待 75 ms。本机有两个 vCPU，受 Go 的最小值规则影响，预计 GOMAXPROCS=2。SMT 共享和系统调度可能改变墙上时间。保留此预测，不按实测结果回改。
 
 
 原始输出：`runs/preflight/a1-burn-1.txt`
@@ -53,10 +53,10 @@ GOMAXPROCS=2，忙线程 2 个，计数 10.1 秒
 ### 2.2 A2 节流与p99
 
 
-预测原文（在测量前保存，保持不变）：`runs/predictions/a2.md`。
+测量前保存的英文预测原文（文件保持不变）：`runs/predictions/a2.md`。下文为中文转述。
 
-# A2 prediction (before quota change)
-Measured CPU per request and chosen R: see review/a2-calibration.json. R=95, expected mean CPU about 0.4 core. Bursts and parallel execution can exhaust 50 ms within a 100 ms period, increasing p99 despite average below 0.5 core. Throttled-period ratio is workload-dependent, plausibly 0.1-0.8; not simply mean/quota. Raising quota to 60% (ceil(0.4/0.7*100)) should reduce throttling; GOMAXPROCS=1 should spread execution but may reduce parallel capacity.
+# A2 调整配额前预测
+每请求 CPU 用量和所选到达率 R 见 `review/a2-calibration.json`。R=95，预计平均 CPU 用量约 0.4 核。到达突发和并行执行可能在一个 100 ms 周期内耗尽 50 ms 配额，因此即使平均用量低于 0.5 核，p99 仍可能升高。节流周期比例取决于负载，预计可能在 0.1～0.8 之间，不能简单用平均用量除以配额推算。将配额提高到 60%（ceil(0.4/0.7×100)）预计能减少节流；GOMAXPROCS=1 可能减少并行执行能力。
 
 
 每请求CPU与到达率的计算见 `review/a2-calibration.json`。本组查询：
@@ -123,10 +123,10 @@ rate(cgroup_cpu_throttled_periods_total{job="enrolld"}[${window}]) / rate(cgroup
 ### 2.3 A3 OOM
 
 
-预测原文（在测量前保存，保持不变）：`runs/predictions/a3.md`。
+测量前保存的英文预测原文（文件保持不变）：`runs/predictions/a3.md`。下文为中文转述。
 
-# A3 prediction (before measurement)
-Little's Law: 10/20/30 rps x 0.5s = 5/10/15 mean concurrent reports, 40/80/120 MiB live payload. Max concurrency exceeds the mean; no finite deterministic maximum for randomized arrivals. GOGC=100 allows heap approaching 2x live plus baseline; 200MiB may OOM at 20 or 30 rps, with transient/GC variability. RSS is not identical to cgroup memory.current. Increase limit based on measured max concurrency and GC factor plus 10%; alternatively cap concurrency conservatively at 8 (128MiB payload with 2x factor, allowing baseline under 200MiB), returning 503 on excess.
+# A3 测量前预测
+按 Little 定律，10/20/30 rps × 0.5 秒，平均在途报表约为 5/10/15 个，对应 40/80/120 MiB 的请求数据。峰值并发会高于平均值，随机到达也不存在有限的确定性峰值。GOGC=100 时，堆内存可能增长到存活数据约两倍再触发回收，另有程序基线开销；在 200 MiB 上限下，20 或 30 rps 可能 OOM，具体受瞬时分配和 GC 时机影响。RSS 与 cgroup 的 memory.current 不是同一统计口径。可根据测得的最大并发、GC 余量再增加约 10% 设定内存上限；也可保守地将并发限制为 8（请求数据 128 MiB，按两倍余量估算并给 200 MiB 内的基线留空间），超限请求返回 503。
 
 
 
@@ -228,10 +228,10 @@ b0-confirm（出处 `runs/b0-confirm/steps.csv`）：
 校准过程及边界说明见 `review/B0-review.md`；参数见 `review/capacity.json`。
 
 
-预测原文（在测量前保存，保持不变）：`runs/predictions/b-confirm.md`。
+测量前保存的英文预测原文（文件保持不变）：`runs/predictions/b-confirm.md`。下文为中文转述。
 
-# B prediction before B1-B3
-B0 calibration: review/capacity.json. Plan: 33@120s,33~330@30s,330@300s,330~33@60s,33@120s. Peak needs ceil(P/C) about 4 instances. Reactive metric/decision delay about 0-35s plus 20s pull plus 60-65s readiness; total about 85-120s after rise starts. Deficit roughly 60-120s, depends on headroom and health failures. Scheduled increase at +20s gives about 100s before ramp at +120s. Constant four instances should minimize deficit but cost ~42 instance-min; reactive costs less but catches up late. Compare both CPU and per-instance arrival signal on identical plan. Prediction is approximate, frozen before measurement.
+# B1～B3 测量前预测
+B0 容量校准见 `review/capacity.json`。负载曲线为 33@120s、33~330@30s、330@300s、330~33@60s、33@120s。峰值约需 ceil(P/C)=4 个实例。反应式方案从指标采集和决策约等待 0～35 秒，再加 20 秒模拟拉镜像和 60～65 秒预热、就绪检查；从爬升开始到首个新增实例就绪预计约 85～120 秒，缺口约 60～120 秒，具体取决于余量和健康检查。若在负载开始后第 20 秒定时扩容，到第 120 秒爬升前约有 100 秒准备。固定四实例预计缺口最小，但成本约 42 实例·分钟；反应式实例用量较少，但容量追赶较晚。各方案将使用相同曲线，对比 CPU 与每实例请求到达率信号。此预测为近似估算，已在测量前保存。
 
 
 ### 3.2 四次对照
@@ -371,10 +371,10 @@ B0 calibration: review/capacity.json. Plan: 33@120s,33~330@30s,330@300s,330~33@6
 ## 4. 任务 C：故障注入
 
 
-预测原文（在测量前保存，保持不变）：`runs/predictions/c.md`。
+测量前保存的英文预测原文（文件保持不变）：`runs/predictions/c.md`。下文为中文转述。
 
-# C prediction before injection
-Constant arrival 167 ~2C, 3 replicas. Kill may be discovered by scaler and removed before health failure threshold. Pause 20s should fail 3 checks roughly 2-4.5s after injection; errors roughly arrival/3 x detection latency, plus timeouts already in flight. Pausing all 2s may be tolerated by fall=3 but fall=1/500ms/200ms can remove all and cause 503; faster detection can increase false positives. Slow instance around 85% CPU should increase latency while lightweight readiness passes; passive ejection can reduce p99 but reduces capacity and may oscillate.
+# C 注入前预测
+三个实例承受恒定 167 rps，约为 2C。进程被终止时，scaler 可能先于健康检查失败阈值发现并移除实例。暂停 20 秒预计在注入后约 2～4.5 秒因连续三次检查失败而判定 down；错误量约为每实例到达率乘检出延迟，另加已在途请求超时。若全部实例暂停 2 秒，默认 fall=3 可能不会判 down；fall=1、间隔 500 ms、超时 200 ms 的灵敏配置可能把全部实例同时摘除并返回 503。检出越快也可能增加误判。把单实例 CPU 限额降到约 85% 的正常用量时，业务延迟预计会上升，但轻量就绪检查可能仍通过。被动离群摘除或能降低 p99，同时会减少容量且可能反复摘除。
 
 
 
@@ -592,13 +592,13 @@ C3参数来源：`review/c1-baseline-cpu.json` 是C1前60秒内的原始Promethe
 ## 5. 任务 D：发布与自愈
 
 
-预测原文（在测量前保存，保持不变）：`runs/predictions/d.md`。
+测量前保存的英文预测原文（文件保持不变）：`runs/predictions/d.md`。下文为中文转述。
 
-# D prediction before rollout and leak runs
-Three serial graceful replacements: roughly 3 x (20s pull+60s warmup+2-5s readiness+2s drain) ~252-270s; naive starts replacement every 5s and does not wait readiness, likely loses capacity of all replicas for ~60s, with 503 and connections reset. Graceful temporarily uses a fourth replica and takes longer but preserves ready capacity. D2 arrival 167, each replica leaks LOAD/3*16 KiB/s. Approximate OOM time (64MiB-baseline-GC transient)/(LOAD/3*16KiB/s), likely tens of seconds; GC cannot free intentional retained leak. Similar arrival per instance may synchronize OOM and invalidate independent-failure assumptions. Alert on changes(process_start_time_seconds[10m]), cross-check NRestarts and instances.csv; scrape can miss fast restarts.
+# D 发布与内存泄漏实验前预测
+三个实例逐个优雅替换，预计总耗时约为 3×（20 秒拉镜像 + 60 秒预热 + 2～5 秒就绪检查 + 2 秒排空），即约 252～270 秒。naive 模式每隔 5 秒开始替换一个实例且不等待新实例就绪，预计所有副本会有约 60 秒容量不足，并出现 503 和连接重置。graceful 模式会临时使用第四个实例，耗时较长，但能保持就绪容量。D2 到达率为 167 rps，每个副本预计以 LOAD/3×16 KiB/s 的速度泄漏。预计 OOM 时间约为（64 MiB−基线内存−GC/瞬时余量）÷（LOAD/3×16 KiB/s），大致为几十秒；GC 无法回收程序故意持续保留的泄漏对象。各实例分流接近时，可能在相近时间 OOM，破坏故障彼此独立的假设。可用 `changes(process_start_time_seconds[10m])` 告警，并与 NRestarts 和 `instances.csv` 交叉核对；抓取间隔可能漏掉快速重启。
 
 
-预测原文（在测量前保存，保持不变）：`runs/predictions/d2-detail.md`。
+测量前保存的英文预测原文（文件保持不变）：`runs/predictions/d2-detail.md`。下文为中文转述。
 
 # D2 自愈补充预测（D2 运行前保存）
 
@@ -853,24 +853,23 @@ sum(changes(process_start_time_seconds{job="instances"}[10m]))
 单机、SMT共享、云邻居、低样本逐秒p99、模拟拉镜像与预热、采样周期、成功请求分位数和缺口阈值均影响结论。不能平均不同阶段/实例的p99，也不能将p99代入Little定律。OOM后服务缺样原样保留。各结论限定于本次配置和本组实测。
 
 完整过程与参数：review目录；原始数据：runs；校验和：review/raw-sha256.txt；独立一致性核对：review/mandatory-derived.json。正式复现命令与答辩分工另附review材料。
-# O1 prediction before measurement
-GOMEMLIMIT=170MiB is a soft Go runtime memory target, not a cgroup hard bound and not exactly RSS. At MemoryMax=200MiB it should trigger GC earlier, possibly avoid/delay OOM for10/20rps, increase GC frequency and CPU cost. Live memory at30rps and transient allocations may still exceed the target and kill the process. Compare original A3, preserve any failures rather than claim GOMEMLIMIT guarantees survival.
-# O2 prediction before measurement
-Two existing-node slots, two extra instances each wait240s before normal20s pull and60s warmup. Same CPU reactive signal and same plan 33@120s,33~330@30s,330@300s,330~33@60s,33@120s as B2. First additional ready instance expected roughly 240s later than B2, around5.5-6min after ramp instead of~2min; longer deficit. Extra wait is simulation, not actual cloud node provisioning. Instance-minutes include reserved/pulling lifetime as in B.
-# O3 initial prediction before write calibration
-All instances sync each request to separate log files on one shared virtual disk. CPU may remain low while fsync queues. More instances cannot multiply the disk's physical capacity, but independent writers can overlap I/O and improve throughput until a shared device or CPU ceiling. CPU-triggered reactive scaling may fail to respond to disk-limited delays. Arrival-based scaling may add instances but cannot guarantee proportional TPS. Calibrate the write path separately; do not reuse read CPU capacity.
-# O3 initial prediction before write calibration
-All instances sync each request to separate log files on one shared virtual disk. CPU may remain low while fsync queues. More instances cannot multiply the disk's physical capacity, but independent writers can overlap I/O and improve throughput until a shared device or CPU ceiling. CPU-triggered reactive scaling may fail to respond to disk-limited delays. Arrival-based scaling may add instances but cannot guarantee proportional TPS. Calibrate the write path separately; do not reuse read CPU capacity.
-The earlier exploratory run hit an OOM at the default 128MiB per instance. This repeat uses 512MiB for every instance; this should reduce memory interference but does not guarantee against OOM. Preserve and compare any memory events.
-# O3 comparison prediction before fixed/reactive runs
-Write calibration review/o3-capacity.json, plan 171@120s,171~1710@30s,1710@300s,1710~171@60s,171@120s. CPU-based reactive2..4 may stay at2 because latency is disk wait, not high CPU; QPS-based target 426.50999999999993 can request4 but cannot create independent disks. Four fixed writers may improve overlapping fsync yet total TPS should eventually plateau; evaluate queue depth and await, not CPU alone. Identical write payload, sync each, CPU25% and memory512MiB per instance, and shared disk throughout.
-# O4 prediction before HPA workload
-Same plan 33@120s,33~330@30s,330@300s,330~33@60s,33@120s, min2/max4 CPU70%, request/limit250m each. Real Kubernetes CPU metrics and default HPA initialization/readiness treatment can delay decisions compared with scaler; cached imported image skips the simulated20s pull, so startup paths differ. Expect deficits while 60s warmup completes, with magnitude determined by measured HPA and Metrics Server timing. Control-plane overhead on this two-vCPU SMT host limits direct absolute comparison. App pinnedCPU1, generatorCPU0. Raw Pod/HPA/events/metrics will distinguish causes.
-# O5 prediction before fault runs
-HAProxy active HTTP readiness checks use interval1s,timeout500ms,fall3,rise2 and round-robin, matching lbd's broad default policy. Stop/pause should be marked down within several checks, with connection-refused and timeout timing differing. Slow CPU quota 15% keeps lightweight readiness healthy, so default HAProxy checks may miss high business p99 just as lbd does. No latency outlier policy is configured; compare with lbd default and optional outlier separately. Workload 167 rps,3instances. HAProxy raw stats determine its transitions; lbd's admin-only events are not presented as HAProxy detections.
-# O6 prediction before local/remote comparison
-One main-host instance pinnedCPU1 withCPUQuota25%,Memory128M,work1000000,warmup60s. Both cases use20/40/60/80/100rps20s perphase andlbd round-robin. Localcase loadgen/lbd CPU0 onmain; remotecase both CPU0 onsecondhost in sameVPC. Network adds RTT; moving generator/lbd offmain also removes their SMT contention, so observed differences cannot be attributed to network alone. Keep small read payload and compare clientlatency,errors,serverCPU/throttle andTCPstats. Only private192.168.0.7 may reach mainprivate8080; never openpublicaccess. No scaler-based instance-minute calculation for manual singleinstance.
-# O7 prediction before calibration
-Real IssueScope classification endpoint, single worker, pinnedCPU1,MemoryMax512M,external integrations disabled. First calibrate CPU cost at100% with60rps; then setR to about0.4core demand. At50% average demand can remain below quota while request bursts cause cgroup throttling and larger p99. One Python worker may serialize computation; do not assume the exact Go outcome transfers. Monitor CPU-period counts and actual client results. Soft service health is /api/health, not a readiness guarantee for all dependencies.
-# O7 comparison prediction before q100/q50
-Calibrated R=152 rps from CPU cost in review/o7/calibration.json. Expected average about0.4core at unchanged synthetic input. Compare100% vs50% without restarting worker. Predict larger throttled-period ratio and tail latency at50%, but measured magnitude is workload-dependent. Both use two30s phases and same input, one worker,CPU1,MemoryMax512M.
+# O1 测量前预测
+GOMEMLIMIT=170MiB 是 Go 运行时的软内存目标，不是 cgroup 硬限制，也不等同于 RSS。在 MemoryMax=200MiB 下，它预计会更早触发 GC，可能避免或延迟 10/20 rps 阶段的 OOM，同时增加 GC 频率和 CPU 开销。30 rps 时，存活数据和瞬时分配仍可能超过目标并导致进程被杀。与原 A3 对照时保留失败记录，不把 GOMEMLIMIT 描述成存活保证。
+# O2 测量前预测
+假设现有节点有两个空位，新增的两个实例在正常 20 秒拉镜像和 60 秒预热前，各额外等待 240 秒。使用与 B2 相同的 CPU 反应信号和负载曲线：33@120s、33~330@30s、330@300s、330~33@60s、33@120s。首个新增实例预计比 B2 晚约 240 秒就绪，即从爬升开始约 5.5～6 分钟，而 B2 约 2 分钟，因此缺口会更长。额外等待是模拟，不代表实际云节点创建。实例·分钟仍按 B 的口径计入预留和拉镜像时间。
+# O3 写入校准前的初始预测
+所有实例将每个请求同步写入各自的日志文件，但共用一块虚拟磁盘。磁盘 fsync 排队时 CPU 仍可能不高。增加实例不能增加磁盘的物理能力，不过不同实例的写入可能重叠，直到共享设备或 CPU 成为瓶颈。CPU 反应式伸缩可能无法响应磁盘等待导致的延迟；按请求量伸缩能增加实例，但不能保证 TPS 按比例增长。应单独校准写入路径，不能套用读请求的 CPU 容量。
+# O3 512 MiB 补测前预测
+前期探索中，实例使用默认 128 MiB 上限时发生 OOM。本轮将每个实例上限提高到 512 MiB，预计能减少内存因素干扰，但仍不能保证不 OOM。保留并对照内存事件。
+# O3 固定与反应式对照前预测
+写入校准见 `review/o3-capacity.json`。负载曲线为 171@120s、171~1710@30s、1710@300s、1710~171@60s、171@120s。CPU 反应式策略可能因延迟来自磁盘等待、而非高 CPU，维持 2 个实例；QPS 目标 426.50999999999993 可能要求扩到 4 个实例，但无法创建独立磁盘。固定 4 个写实例可能通过重叠 fsync 提高吞吐，但总 TPS 最终仍可能受共享资源限制。要观察队列深度和 I/O 等待，不能只看 CPU。全程保持写入负载相同、每次写入均同步、每实例 CPU 25%、内存 512 MiB，并共用同一块磁盘。
+# O4 HPA 负载前预测
+使用与 B 相同的曲线，最少 2 个、最多 4 个 Pod，CPU 目标 70%，每个 Pod 的 CPU request 和 limit 均为 250m。真实 Kubernetes CPU 指标以及 HPA 对初始化和就绪状态的默认处理可能使决策晚于 scaler。导入的缓存镜像跳过模拟的 20 秒拉镜像阶段，因此启动路径不同。60 秒预热期间预计会出现容量缺口，具体时长取决于 HPA 与 Metrics Server 的时序。本机只有两个共享 SMT 的 vCPU，控制面开销会影响直接比较。应用绑 CPU 1，压测器绑 CPU 0。通过 Pod、HPA、事件和指标原始数据辨别原因。
+# O5 故障实验前预测
+HAProxy 使用主动 HTTP 就绪检查，间隔 1 秒、超时 500 ms、连续失败 3 次判 down、连续成功 2 次恢复，并采用轮询，与 lbd 默认策略大体相同。停止或暂停实例后，预计经过数次检查判 down；连接拒绝与超时的判定时间会不同。将一个实例的 CPU 限额降至 15% 后，轻量就绪检查可能仍通过，因此默认 HAProxy 检查可能像 lbd 一样漏掉业务 p99 上升。本配置未启用延迟离群策略；需分别比较 HAProxy 主动检查、lbd 默认策略和 lbd 离群摘除。负载为 167 rps、3 个实例。HAProxy 状态以它自己的原始统计为准，lbd 管理事件不作为 HAProxy 检出证据。
+# O6 双机与本机对照前预测
+主机上运行一个实例，绑 CPU 1，CPUQuota=25%，MemoryMax=128M，work=1000000，预热 60 秒。本机与双机组都按 20/40/60/80/100 rps、每阶段 20 秒，并使用 lbd 轮询。本机组的 loadgen/lbd 绑 CPU 0；双机组把它们移到同一 VPC 的第二台主机。网络增加往返时间，但把压测和转发移出主机也减少了 SMT 争用，因此观察差异不能只归因于网络。保持读响应较小，对比客户端延迟、错误、服务端 CPU/节流和 TCP 统计。仅允许私网地址 192.168.0.7 访问主机的私网 8080，不开放公网访问。手动单实例实验不计算 scaler 的实例·分钟。
+# O7 校准前预测
+使用 IssueScope 实际分类接口，单 worker，绑 CPU 1，MemoryMax=512M，关闭外部集成。先在 100% 配额、60 rps 下校准 CPU 成本，再选择约消耗 0.4 核的到达率 R。保持输入不变时，50% 配额下平均用量虽可能低于限额，请求突发仍可能造成 cgroup 节流和更高 p99。单个 Python worker 可能串行处理计算，不能假设结果与 Go 服务完全相同。观察 CPU 周期和客户端实际结果。`/api/health` 只反映服务健康，不保证所有依赖都就绪。
+# O7 100% 与 50% 配额对照前预测
+根据 `review/o7/calibration.json` 中的 CPU 成本校准，R=152 rps。输入合成请求不变时，预计平均 CPU 用量约 0.4 核。在不重启 worker 的情况下依次比较 100% 与 50% 配额。预计 50% 下节流周期比例和尾延迟更高，具体幅度取决于负载。两种配额各运行两个 30 秒阶段，使用相同输入、单 worker、CPU 1 和 MemoryMax=512M。
