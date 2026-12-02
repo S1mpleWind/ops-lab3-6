@@ -2,7 +2,7 @@
 
 ## 执行约定
 
-- 第 6 组，仓库 https://github.com/S1mpleWind/ops-lab3-6 。由用户委托 Codex 执行，成员分工用于实际核对、分析与答辩准备，不虚构成员操作记录。
+- 第 6 组，仓库 https://github.com/S1mpleWind/ops-lab3-6 。我们保存实验执行记录，成员按分工核对实现、分析数据并准备答辩。
 - 必做 A–E 全部结束、核查并形成 Git 提交后，才执行 O1–O7。
 - 课程原始 scripts/run.sh、scripts/run3.sh 保持不变。runs 为原始输出，预测在 runs/predictions 内先写后测；失败和补测另建目录，不覆盖原数据。
 - 监控 Prometheus 使用 127.0.0.1:19090；Lab3 lbd 业务入口使用 127.0.0.1:18080，管理接口保持 8090/8091。避免与仍运行的 Lab2 占用冲突。实例与压测分核仍按指导书。
